@@ -727,6 +727,19 @@
   min-width: 900px;
 }
 
+.assessments-page .table-scroll--five-rows {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.assessments-page .table-scroll--five-rows thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface, #fff);
+}
+
 .assessment-form .assessments-button {
   padding: 10px 18px;
   border: 1px solid var(--border);

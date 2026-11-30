@@ -45,7 +45,7 @@ let StreakReminderService = StreakReminderService_1 = class StreakReminderServic
 };
 exports.StreakReminderService = StreakReminderService;
 __decorate([
-    (0, schedule_1.Cron)(schedule_1.CronExpression.EVERY_MINUTE, {
+    (0, schedule_1.Cron)('0 0 * * *', {
         timeZone: 'Africa/Ouagadougou',
     }),
     __metadata("design:type", Function),

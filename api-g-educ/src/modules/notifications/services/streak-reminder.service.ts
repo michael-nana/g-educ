@@ -4,10 +4,7 @@ import {
   Logger,
 } from '@nestjs/common';
 
-import {
-  Cron,
-  CronExpression,
-} from '@nestjs/schedule';
+import { Cron } from '@nestjs/schedule';
 
 import { NotificationsService } from './notifications.service';
 
@@ -19,7 +16,7 @@ export class StreakReminderService {
     private readonly notificationsService: NotificationsService,
   ) {}
 
-  @Cron(CronExpression.EVERY_MINUTE, {
+  @Cron('0 0 * * *', {
     timeZone: 'Africa/Ouagadougou',
   })
   async sendReminders() {

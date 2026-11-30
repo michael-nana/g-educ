@@ -201,6 +201,14 @@ export class NotificationsService {
 
   
   async notifyStreakReminders(today: Date, currentTime: string) {
+    if (currentTime !== '00:00') {
+      return {
+        created: 0,
+        pushSent: 0,
+        skipped: true,
+      };
+    }
+
     // Le verrou est conservé jusqu'à la fin de la transaction.
     // Il empêche deux instances du cron de traiter les rappels simultanément.
     const prepared = await this.prisma.$transaction(async (tx) => {
@@ -220,16 +228,9 @@ export class NotificationsService {
         },
         select: {
           id: true,
-          streak: {
-            select: {
-              currentStreak: true,
-              lastActiveDate: true,
-            },
-          },
           notificationPreference: {
             select: {
               streakReminder: true,
-              streakReminderTime: true,
             },
           },
           deviceTokens: {
@@ -241,28 +242,8 @@ export class NotificationsService {
       });
 
       const eligibleStudents = students.filter((student) => {
-        const streak = student.streak;
         const preference = student.notificationPreference;
-
-        if (!streak || streak.currentStreak <= 0) {
-          return false;
-        }
-
-        if (
-          !streak.lastActiveDate ||
-          streak.lastActiveDate.getTime() >= today.getTime()
-        ) {
-          return false;
-        }
-
-        if (preference?.streakReminder === false) {
-          return false;
-        }
-
-        const reminderTime =
-          preference?.streakReminderTime ?? '18:00';
-
-        return reminderTime === currentTime;
+        return preference?.streakReminder !== false;
       });
 
       if (eligibleStudents.length === 0) {
@@ -310,8 +291,8 @@ export class NotificationsService {
           data: {
             userId: student.id,
             type: NotificationType.FLAMME_RAPPEL,
-            title: 'N’oublie pas ta flamme !',
-            body: 'Fais une activité aujourd’hui pour préserver ta série.',
+            title: 'C’est le moment d’allumer ta flamme !',
+            body: 'Termine une leçon, un exercice ou un quiz aujourd’hui.',
             data: {
               screen: 'gamification',
               type: 'streak-reminder',
@@ -372,8 +353,8 @@ export class NotificationsService {
 
     try {
       const pushResult = await this.pushService.sendToTokens(tokens, {
-        title: 'N’oublie pas ta flamme !',
-        body: 'Fais une activité aujourd’hui pour préserver ta série.',
+        title: 'C’est le moment d’allumer ta flamme !',
+        body: 'Termine une leçon, un exercice ou un quiz aujourd’hui.',
         data: {
           screen: 'gamification',
           type: 'streak-reminder',

@@ -49,6 +49,7 @@ export declare class AssessmentsController {
         chapterId: string;
         durationSeconds: number | null;
         publishedById: string | null;
+        lessonId: string | null;
         kind: import("../../../generated/prisma/enums").AssessmentKind;
         exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
         exercisePdfKey: string | null;
@@ -94,6 +95,7 @@ export declare class AssessmentsController {
         chapterId: string;
         durationSeconds: number | null;
         publishedById: string | null;
+        lessonId: string | null;
         kind: import("../../../generated/prisma/enums").AssessmentKind;
         exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
         exercisePdfKey: string | null;
@@ -110,6 +112,7 @@ export declare class AssessmentsController {
         version: number;
         publishedAt: Date | null;
         durationSeconds: number | null;
+        lessonId: string | null;
         kind: import("../../../generated/prisma/enums").AssessmentKind;
         exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
         instructions: string | null;
@@ -154,6 +157,7 @@ export declare class AssessmentsController {
         version: number;
         publishedAt: Date | null;
         durationSeconds: number | null;
+        lessonId: string | null;
         kind: import("../../../generated/prisma/enums").AssessmentKind;
         exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
         exercisePdfName: string | null;
@@ -205,6 +209,7 @@ export declare class AssessmentsController {
         chapterId: string;
         durationSeconds: number | null;
         publishedById: string | null;
+        lessonId: string | null;
         kind: import("../../../generated/prisma/enums").AssessmentKind;
         exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
         exercisePdfKey: string | null;
@@ -250,6 +255,7 @@ export declare class AssessmentsController {
         chapterId: string;
         durationSeconds: number | null;
         publishedById: string | null;
+        lessonId: string | null;
         kind: import("../../../generated/prisma/enums").AssessmentKind;
         exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
         exercisePdfKey: string | null;
@@ -292,6 +298,7 @@ export declare class AssessmentsController {
         chapterId: string;
         durationSeconds: number | null;
         publishedById: string | null;
+        lessonId: string | null;
         kind: import("../../../generated/prisma/enums").AssessmentKind;
         exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
         exercisePdfKey: string | null;
@@ -315,6 +322,7 @@ export declare class AssessmentsController {
         chapterId: string;
         durationSeconds: number | null;
         publishedById: string | null;
+        lessonId: string | null;
         kind: import("../../../generated/prisma/enums").AssessmentKind;
         exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
         exercisePdfKey: string | null;
@@ -325,6 +333,68 @@ export declare class AssessmentsController {
         passingPercent: number | null;
     }>;
     submitAttempt(user: AuthenticatedUser, id: string, dto: SubmitAttemptDto): Promise<{
+        id: string;
+        createdAt: Date;
+        status: import("../../../generated/prisma/enums").AttemptStatus;
+        durationSeconds: number | null;
+        assessmentId: string;
+        assessmentVersion: number;
+        startedAt: Date;
+        submittedAt: Date | null;
+        score: number | null;
+        maxScore: number | null;
+        assessment: {
+            id: string;
+            title: string;
+            durationSeconds: number | null;
+            kind: import("../../../generated/prisma/enums").AssessmentKind;
+            passingPercent: number | null;
+            chapter: {
+                id: string;
+                title: string;
+            };
+        };
+        answers: {
+            id: string;
+            isCorrect: boolean;
+            pointsAwarded: number;
+            responseText: string | null;
+            answeredAt: Date;
+            options: {
+                option: {
+                    id: string;
+                    label: string;
+                };
+            }[];
+            question: {
+                id: string;
+                position: number;
+                type: import("../../../generated/prisma/enums").QuestionType;
+                statement: string;
+                explanation: string | null;
+                points: number;
+                options: {
+                    id: string;
+                    label: string;
+                    position: number;
+                    isCorrect: boolean;
+                }[];
+            };
+        }[];
+    } | {
+        activity: {
+            recorded: boolean;
+            duplicate: boolean;
+            streakUpdated: boolean;
+            currentStreak?: undefined;
+            longestStreak?: undefined;
+        } | {
+            recorded: boolean;
+            duplicate: boolean;
+            streakUpdated: boolean;
+            currentStreak: number;
+            longestStreak: number;
+        };
         id: string;
         createdAt: Date;
         status: import("../../../generated/prisma/enums").AttemptStatus;

@@ -34,6 +34,28 @@ export class AssessmentsService {
 
   ) {}
 
+  private async validateLessonLink(
+    lessonId: string,
+    chapterId: string,
+    classId: string,
+  ) {
+    const lesson = await this.prisma.lesson.findFirst({
+      where: {
+        id: lessonId,
+        chapterId,
+        classId,
+        status: { not: 'ARCHIVE' },
+      },
+      select: { id: true },
+    });
+
+    if (!lesson) {
+      throw new BadRequestException(
+        'La leçon associée doit appartenir au même chapitre.',
+      );
+    }
+  }
+
   async uploadExerciseFile(
     user: { id: string; role: string },
     assessmentId: string,
@@ -148,6 +170,10 @@ export class AssessmentsService {
       throw new NotFoundException('Chapitre introuvable');
     }
 
+    if (dto.lessonId) {
+      await this.validateLessonLink(dto.lessonId, chapterId, chapter.classId);
+    }
+
     // 3. Valider le titre.
     const title = dto.title.trim();
 
@@ -197,6 +223,7 @@ export class AssessmentsService {
         data: {
           chapterId,
           classId: chapter.classId,
+          lessonId: dto.lessonId ?? null,
           kind,
           exerciseFormat,
           title,
@@ -362,6 +389,7 @@ async update(
     dto.passingPercent === undefined &&
     dto.position === undefined &&
     dto.exerciseFormat === undefined &&
+    dto.lessonId === undefined &&
     dto.questions === undefined
   ) {
     throw new BadRequestException(
@@ -377,6 +405,14 @@ async update(
 
   if (assessment.kind === 'QUIZ' && dto.exerciseFormat === 'PDF') {
     throw new BadRequestException('Les quiz doivent conserver leur format questions');
+  }
+
+  if (dto.lessonId) {
+    await this.validateLessonLink(
+      dto.lessonId,
+      assessment.chapterId,
+      assessment.chapter.classId,
+    );
   }
 
   for (const question of dto.questions ?? []) {
@@ -425,6 +461,9 @@ async update(
     }),
     ...(dto.exerciseFormat !== undefined && {
       exerciseFormat: dto.exerciseFormat,
+    }),
+    ...(dto.lessonId !== undefined && {
+      lessonId: dto.lessonId,
     }),
   };
 
@@ -529,6 +568,7 @@ async findPublishedForStudent(
     },
     select: {
       id: true,
+      lessonId: true,
       kind: true,
       exerciseFormat: true,
       title: true,
@@ -595,6 +635,7 @@ async findPublishedOneForStudent(
     },
     select: {
       id: true,
+      lessonId: true,
       kind: true,
       exerciseFormat: true,
       title: true,
@@ -1099,9 +1140,12 @@ const durationSeconds = Math.floor(
 );
 
   let attemptId: string;
+  let streakActivity: Awaited<
+    ReturnType<GamificationService['recordActivity']>
+  >;
 
   try {
-    attemptId = await this.prisma.$transaction(async (tx) => {
+    const submission = await this.prisma.$transaction(async (tx) => {
       // 1. Créer la tentative terminée.
       const attempt = await tx.attempt.create({
         data: {
@@ -1143,7 +1187,7 @@ const durationSeconds = Math.floor(
       }
 
       // 3. Enregistrer l'activité dans la même transaction.
-      await this.gamificationService.recordActivity(tx, {
+      const activity = await this.gamificationService.recordActivity(tx, {
         userId: user.id,
         clientId: dto.clientId,
         type:
@@ -1155,8 +1199,10 @@ const durationSeconds = Math.floor(
         occurredAt: submittedAt,
       });
 
-      return attempt.id;
+      return { attemptId: attempt.id, activity };
     });
+    attemptId = submission.attemptId;
+    streakActivity = submission.activity;
 
   } catch (error) {
     // Une soumission simultanée avec le même clientId peut
@@ -1201,7 +1247,8 @@ const durationSeconds = Math.floor(
     throw error;
   }
 
-  return this.findMyAttemptById(user, attemptId);
+  const completedAttempt = await this.findMyAttemptById(user, attemptId);
+  return { ...completedAttempt, activity: streakActivity };
 }
 
 

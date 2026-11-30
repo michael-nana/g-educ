@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 
 import ConfirmationModal from '../../../../components/common/ConfirmationModal';
+import { FiveRowTableScroll } from '../../../../components/common/FiveRowTableScroll';
 import { chaptersService } from '../../../../services/chapters.service';
 import { lessonsService } from '../../../../services/lessons.service';
 import type { Chapter } from '../../../../services/chapters.types';
@@ -668,7 +669,7 @@ export default function CoursesPage() {
         ) : visibleLessons.length === 0 ? (
           <div className="courses-empty">Aucun contenu pour ces filtres.</div>
         ) : (
-          <div className="table-scroll">
+          <FiveRowTableScroll rowCount={visibleLessons.length}>
             <table className="courses-table">
               <thead>
                 <tr>
@@ -716,7 +717,7 @@ export default function CoursesPage() {
                 })}
               </tbody>
             </table>
-          </div>
+          </FiveRowTableScroll>
         )}
         <footer className="table-footer">
           {visibleLessons.length} sur {lessons.length} leçon(s)

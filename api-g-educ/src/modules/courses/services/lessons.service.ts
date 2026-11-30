@@ -918,6 +918,24 @@ async deleteAsset(
       publishedAt: lesson.publishedAt,
       assets: assetsWithLinks,
       myProgress: progress,
+      assessments: await this.prisma.assessment.findMany({
+        where: {
+          lessonId,
+          classId: lesson.classId,
+          kind: 'EXERCICE',
+          status: 'PUBLIE',
+          chapter: { status: 'PUBLIE' },
+        },
+        select: {
+          id: true,
+          title: true,
+          kind: true,
+          exerciseFormat: true,
+          instructions: true,
+          _count: { select: { questions: true } },
+        },
+        orderBy: [{ position: 'asc' }, { createdAt: 'desc' }],
+      }),
     };
   }
 

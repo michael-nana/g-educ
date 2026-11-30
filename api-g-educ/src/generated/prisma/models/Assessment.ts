@@ -43,6 +43,7 @@ export type AssessmentSumAggregateOutputType = {
 export type AssessmentMinAggregateOutputType = {
   id: string | null
   chapterId: string | null
+  lessonId: string | null
   classId: string | null
   kind: $Enums.AssessmentKind | null
   exerciseFormat: $Enums.ExerciseFormat | null
@@ -67,6 +68,7 @@ export type AssessmentMinAggregateOutputType = {
 export type AssessmentMaxAggregateOutputType = {
   id: string | null
   chapterId: string | null
+  lessonId: string | null
   classId: string | null
   kind: $Enums.AssessmentKind | null
   exerciseFormat: $Enums.ExerciseFormat | null
@@ -91,6 +93,7 @@ export type AssessmentMaxAggregateOutputType = {
 export type AssessmentCountAggregateOutputType = {
   id: number
   chapterId: number
+  lessonId: number
   classId: number
   kind: number
   exerciseFormat: number
@@ -131,6 +134,7 @@ export type AssessmentSumAggregateInputType = {
 export type AssessmentMinAggregateInputType = {
   id?: true
   chapterId?: true
+  lessonId?: true
   classId?: true
   kind?: true
   exerciseFormat?: true
@@ -155,6 +159,7 @@ export type AssessmentMinAggregateInputType = {
 export type AssessmentMaxAggregateInputType = {
   id?: true
   chapterId?: true
+  lessonId?: true
   classId?: true
   kind?: true
   exerciseFormat?: true
@@ -179,6 +184,7 @@ export type AssessmentMaxAggregateInputType = {
 export type AssessmentCountAggregateInputType = {
   id?: true
   chapterId?: true
+  lessonId?: true
   classId?: true
   kind?: true
   exerciseFormat?: true
@@ -290,6 +296,7 @@ export type AssessmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type AssessmentGroupByOutputType = {
   id: string
   chapterId: string
+  lessonId: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat: $Enums.ExerciseFormat
@@ -337,6 +344,7 @@ export type AssessmentWhereInput = {
   NOT?: Prisma.AssessmentWhereInput | Prisma.AssessmentWhereInput[]
   id?: Prisma.UuidFilter<"Assessment"> | string
   chapterId?: Prisma.UuidFilter<"Assessment"> | string
+  lessonId?: Prisma.UuidNullableFilter<"Assessment"> | string | null
   classId?: Prisma.UuidFilter<"Assessment"> | string
   kind?: Prisma.EnumAssessmentKindFilter<"Assessment"> | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFilter<"Assessment"> | $Enums.ExerciseFormat
@@ -357,6 +365,7 @@ export type AssessmentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
   chapter?: Prisma.XOR<Prisma.ChapterScalarRelationFilter, Prisma.ChapterWhereInput>
+  lesson?: Prisma.XOR<Prisma.LessonNullableScalarRelationFilter, Prisma.LessonWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   publishedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   questions?: Prisma.QuestionListRelationFilter
@@ -366,6 +375,7 @@ export type AssessmentWhereInput = {
 export type AssessmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   chapterId?: Prisma.SortOrder
+  lessonId?: Prisma.SortOrderInput | Prisma.SortOrder
   classId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   exerciseFormat?: Prisma.SortOrder
@@ -386,6 +396,7 @@ export type AssessmentOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   chapter?: Prisma.ChapterOrderByWithRelationInput
+  lesson?: Prisma.LessonOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   publishedBy?: Prisma.UserOrderByWithRelationInput
   questions?: Prisma.QuestionOrderByRelationAggregateInput
@@ -398,6 +409,7 @@ export type AssessmentWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AssessmentWhereInput[]
   NOT?: Prisma.AssessmentWhereInput | Prisma.AssessmentWhereInput[]
   chapterId?: Prisma.UuidFilter<"Assessment"> | string
+  lessonId?: Prisma.UuidNullableFilter<"Assessment"> | string | null
   classId?: Prisma.UuidFilter<"Assessment"> | string
   kind?: Prisma.EnumAssessmentKindFilter<"Assessment"> | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFilter<"Assessment"> | $Enums.ExerciseFormat
@@ -418,6 +430,7 @@ export type AssessmentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
   chapter?: Prisma.XOR<Prisma.ChapterScalarRelationFilter, Prisma.ChapterWhereInput>
+  lesson?: Prisma.XOR<Prisma.LessonNullableScalarRelationFilter, Prisma.LessonWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   publishedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   questions?: Prisma.QuestionListRelationFilter
@@ -427,6 +440,7 @@ export type AssessmentWhereUniqueInput = Prisma.AtLeast<{
 export type AssessmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   chapterId?: Prisma.SortOrder
+  lessonId?: Prisma.SortOrderInput | Prisma.SortOrder
   classId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   exerciseFormat?: Prisma.SortOrder
@@ -459,6 +473,7 @@ export type AssessmentScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AssessmentScalarWhereWithAggregatesInput | Prisma.AssessmentScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Assessment"> | string
   chapterId?: Prisma.UuidWithAggregatesFilter<"Assessment"> | string
+  lessonId?: Prisma.UuidNullableWithAggregatesFilter<"Assessment"> | string | null
   classId?: Prisma.UuidWithAggregatesFilter<"Assessment"> | string
   kind?: Prisma.EnumAssessmentKindWithAggregatesFilter<"Assessment"> | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatWithAggregatesFilter<"Assessment"> | $Enums.ExerciseFormat
@@ -499,6 +514,7 @@ export type AssessmentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chapter: Prisma.ChapterCreateNestedOneWithoutAssessmentsInput
+  lesson?: Prisma.LessonCreateNestedOneWithoutAssessmentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutAssessmentsCreatedInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutAssessmentsPublishedInput
   questions?: Prisma.QuestionCreateNestedManyWithoutAssessmentInput
@@ -508,6 +524,7 @@ export type AssessmentCreateInput = {
 export type AssessmentUncheckedCreateInput = {
   id?: string
   chapterId: string
+  lessonId?: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -550,6 +567,7 @@ export type AssessmentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapter?: Prisma.ChapterUpdateOneRequiredWithoutAssessmentsNestedInput
+  lesson?: Prisma.LessonUpdateOneWithoutAssessmentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutAssessmentsCreatedNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutAssessmentsPublishedNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutAssessmentNestedInput
@@ -559,6 +577,7 @@ export type AssessmentUpdateInput = {
 export type AssessmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
@@ -585,6 +604,7 @@ export type AssessmentUncheckedUpdateInput = {
 export type AssessmentCreateManyInput = {
   id?: string
   chapterId: string
+  lessonId?: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -629,6 +649,7 @@ export type AssessmentUpdateManyMutationInput = {
 export type AssessmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
@@ -663,6 +684,7 @@ export type AssessmentOrderByRelationAggregateInput = {
 export type AssessmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   chapterId?: Prisma.SortOrder
+  lessonId?: Prisma.SortOrder
   classId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   exerciseFormat?: Prisma.SortOrder
@@ -694,6 +716,7 @@ export type AssessmentAvgOrderByAggregateInput = {
 export type AssessmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   chapterId?: Prisma.SortOrder
+  lessonId?: Prisma.SortOrder
   classId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   exerciseFormat?: Prisma.SortOrder
@@ -718,6 +741,7 @@ export type AssessmentMaxOrderByAggregateInput = {
 export type AssessmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   chapterId?: Prisma.SortOrder
+  lessonId?: Prisma.SortOrder
   classId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   exerciseFormat?: Prisma.SortOrder
@@ -877,6 +901,48 @@ export type AssessmentUncheckedUpdateManyWithoutChapterNestedInput = {
   deleteMany?: Prisma.AssessmentScalarWhereInput | Prisma.AssessmentScalarWhereInput[]
 }
 
+export type AssessmentCreateNestedManyWithoutLessonInput = {
+  create?: Prisma.XOR<Prisma.AssessmentCreateWithoutLessonInput, Prisma.AssessmentUncheckedCreateWithoutLessonInput> | Prisma.AssessmentCreateWithoutLessonInput[] | Prisma.AssessmentUncheckedCreateWithoutLessonInput[]
+  connectOrCreate?: Prisma.AssessmentCreateOrConnectWithoutLessonInput | Prisma.AssessmentCreateOrConnectWithoutLessonInput[]
+  createMany?: Prisma.AssessmentCreateManyLessonInputEnvelope
+  connect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+}
+
+export type AssessmentUncheckedCreateNestedManyWithoutLessonInput = {
+  create?: Prisma.XOR<Prisma.AssessmentCreateWithoutLessonInput, Prisma.AssessmentUncheckedCreateWithoutLessonInput> | Prisma.AssessmentCreateWithoutLessonInput[] | Prisma.AssessmentUncheckedCreateWithoutLessonInput[]
+  connectOrCreate?: Prisma.AssessmentCreateOrConnectWithoutLessonInput | Prisma.AssessmentCreateOrConnectWithoutLessonInput[]
+  createMany?: Prisma.AssessmentCreateManyLessonInputEnvelope
+  connect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+}
+
+export type AssessmentUpdateManyWithoutLessonNestedInput = {
+  create?: Prisma.XOR<Prisma.AssessmentCreateWithoutLessonInput, Prisma.AssessmentUncheckedCreateWithoutLessonInput> | Prisma.AssessmentCreateWithoutLessonInput[] | Prisma.AssessmentUncheckedCreateWithoutLessonInput[]
+  connectOrCreate?: Prisma.AssessmentCreateOrConnectWithoutLessonInput | Prisma.AssessmentCreateOrConnectWithoutLessonInput[]
+  upsert?: Prisma.AssessmentUpsertWithWhereUniqueWithoutLessonInput | Prisma.AssessmentUpsertWithWhereUniqueWithoutLessonInput[]
+  createMany?: Prisma.AssessmentCreateManyLessonInputEnvelope
+  set?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  disconnect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  delete?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  connect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  update?: Prisma.AssessmentUpdateWithWhereUniqueWithoutLessonInput | Prisma.AssessmentUpdateWithWhereUniqueWithoutLessonInput[]
+  updateMany?: Prisma.AssessmentUpdateManyWithWhereWithoutLessonInput | Prisma.AssessmentUpdateManyWithWhereWithoutLessonInput[]
+  deleteMany?: Prisma.AssessmentScalarWhereInput | Prisma.AssessmentScalarWhereInput[]
+}
+
+export type AssessmentUncheckedUpdateManyWithoutLessonNestedInput = {
+  create?: Prisma.XOR<Prisma.AssessmentCreateWithoutLessonInput, Prisma.AssessmentUncheckedCreateWithoutLessonInput> | Prisma.AssessmentCreateWithoutLessonInput[] | Prisma.AssessmentUncheckedCreateWithoutLessonInput[]
+  connectOrCreate?: Prisma.AssessmentCreateOrConnectWithoutLessonInput | Prisma.AssessmentCreateOrConnectWithoutLessonInput[]
+  upsert?: Prisma.AssessmentUpsertWithWhereUniqueWithoutLessonInput | Prisma.AssessmentUpsertWithWhereUniqueWithoutLessonInput[]
+  createMany?: Prisma.AssessmentCreateManyLessonInputEnvelope
+  set?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  disconnect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  delete?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  connect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  update?: Prisma.AssessmentUpdateWithWhereUniqueWithoutLessonInput | Prisma.AssessmentUpdateWithWhereUniqueWithoutLessonInput[]
+  updateMany?: Prisma.AssessmentUpdateManyWithWhereWithoutLessonInput | Prisma.AssessmentUpdateManyWithWhereWithoutLessonInput[]
+  deleteMany?: Prisma.AssessmentScalarWhereInput | Prisma.AssessmentScalarWhereInput[]
+}
+
 export type EnumAssessmentKindFieldUpdateOperationsInput = {
   set?: $Enums.AssessmentKind
 }
@@ -932,6 +998,7 @@ export type AssessmentCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chapter: Prisma.ChapterCreateNestedOneWithoutAssessmentsInput
+  lesson?: Prisma.LessonCreateNestedOneWithoutAssessmentsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutAssessmentsPublishedInput
   questions?: Prisma.QuestionCreateNestedManyWithoutAssessmentInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutAssessmentInput
@@ -940,6 +1007,7 @@ export type AssessmentCreateWithoutCreatedByInput = {
 export type AssessmentUncheckedCreateWithoutCreatedByInput = {
   id?: string
   chapterId: string
+  lessonId?: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -991,6 +1059,7 @@ export type AssessmentCreateWithoutPublishedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chapter: Prisma.ChapterCreateNestedOneWithoutAssessmentsInput
+  lesson?: Prisma.LessonCreateNestedOneWithoutAssessmentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutAssessmentsCreatedInput
   questions?: Prisma.QuestionCreateNestedManyWithoutAssessmentInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutAssessmentInput
@@ -999,6 +1068,7 @@ export type AssessmentCreateWithoutPublishedByInput = {
 export type AssessmentUncheckedCreateWithoutPublishedByInput = {
   id?: string
   chapterId: string
+  lessonId?: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -1053,6 +1123,7 @@ export type AssessmentScalarWhereInput = {
   NOT?: Prisma.AssessmentScalarWhereInput | Prisma.AssessmentScalarWhereInput[]
   id?: Prisma.UuidFilter<"Assessment"> | string
   chapterId?: Prisma.UuidFilter<"Assessment"> | string
+  lessonId?: Prisma.UuidNullableFilter<"Assessment"> | string | null
   classId?: Prisma.UuidFilter<"Assessment"> | string
   kind?: Prisma.EnumAssessmentKindFilter<"Assessment"> | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFilter<"Assessment"> | $Enums.ExerciseFormat
@@ -1108,6 +1179,7 @@ export type AssessmentCreateWithoutChapterInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  lesson?: Prisma.LessonCreateNestedOneWithoutAssessmentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutAssessmentsCreatedInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutAssessmentsPublishedInput
   questions?: Prisma.QuestionCreateNestedManyWithoutAssessmentInput
@@ -1116,6 +1188,7 @@ export type AssessmentCreateWithoutChapterInput = {
 
 export type AssessmentUncheckedCreateWithoutChapterInput = {
   id?: string
+  lessonId?: string | null
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
   exercisePdfKey?: string | null
@@ -1164,7 +1237,7 @@ export type AssessmentUpdateManyWithWhereWithoutChapterInput = {
   data: Prisma.XOR<Prisma.AssessmentUpdateManyMutationInput, Prisma.AssessmentUncheckedUpdateManyWithoutChapterInput>
 }
 
-export type AssessmentCreateWithoutQuestionsInput = {
+export type AssessmentCreateWithoutLessonInput = {
   id?: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -1185,12 +1258,91 @@ export type AssessmentCreateWithoutQuestionsInput = {
   chapter: Prisma.ChapterCreateNestedOneWithoutAssessmentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutAssessmentsCreatedInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutAssessmentsPublishedInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutAssessmentInput
+  attempts?: Prisma.AttemptCreateNestedManyWithoutAssessmentInput
+}
+
+export type AssessmentUncheckedCreateWithoutLessonInput = {
+  id?: string
+  chapterId: string
+  classId: string
+  kind: $Enums.AssessmentKind
+  exerciseFormat?: $Enums.ExerciseFormat
+  exercisePdfKey?: string | null
+  exercisePdfName?: string | null
+  correctionPdfKey?: string | null
+  correctionPdfName?: string | null
+  title: string
+  instructions?: string | null
+  durationSeconds?: number | null
+  passingPercent?: number | null
+  position?: number
+  status?: $Enums.ContentStatus
+  version?: number
+  createdById: string
+  publishedById?: string | null
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutAssessmentInput
+  attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutAssessmentInput
+}
+
+export type AssessmentCreateOrConnectWithoutLessonInput = {
+  where: Prisma.AssessmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssessmentCreateWithoutLessonInput, Prisma.AssessmentUncheckedCreateWithoutLessonInput>
+}
+
+export type AssessmentCreateManyLessonInputEnvelope = {
+  data: Prisma.AssessmentCreateManyLessonInput | Prisma.AssessmentCreateManyLessonInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssessmentUpsertWithWhereUniqueWithoutLessonInput = {
+  where: Prisma.AssessmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssessmentUpdateWithoutLessonInput, Prisma.AssessmentUncheckedUpdateWithoutLessonInput>
+  create: Prisma.XOR<Prisma.AssessmentCreateWithoutLessonInput, Prisma.AssessmentUncheckedCreateWithoutLessonInput>
+}
+
+export type AssessmentUpdateWithWhereUniqueWithoutLessonInput = {
+  where: Prisma.AssessmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssessmentUpdateWithoutLessonInput, Prisma.AssessmentUncheckedUpdateWithoutLessonInput>
+}
+
+export type AssessmentUpdateManyWithWhereWithoutLessonInput = {
+  where: Prisma.AssessmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AssessmentUpdateManyMutationInput, Prisma.AssessmentUncheckedUpdateManyWithoutLessonInput>
+}
+
+export type AssessmentCreateWithoutQuestionsInput = {
+  id?: string
+  kind: $Enums.AssessmentKind
+  exerciseFormat?: $Enums.ExerciseFormat
+  exercisePdfKey?: string | null
+  exercisePdfName?: string | null
+  correctionPdfKey?: string | null
+  correctionPdfName?: string | null
+  title: string
+  instructions?: string | null
+  durationSeconds?: number | null
+  passingPercent?: number | null
+  position?: number
+  status?: $Enums.ContentStatus
+  version?: number
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chapter: Prisma.ChapterCreateNestedOneWithoutAssessmentsInput
+  lesson?: Prisma.LessonCreateNestedOneWithoutAssessmentsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutAssessmentsCreatedInput
+  publishedBy?: Prisma.UserCreateNestedOneWithoutAssessmentsPublishedInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutAssessmentInput
 }
 
 export type AssessmentUncheckedCreateWithoutQuestionsInput = {
   id?: string
   chapterId: string
+  lessonId?: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -1248,6 +1400,7 @@ export type AssessmentUpdateWithoutQuestionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapter?: Prisma.ChapterUpdateOneRequiredWithoutAssessmentsNestedInput
+  lesson?: Prisma.LessonUpdateOneWithoutAssessmentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutAssessmentsCreatedNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutAssessmentsPublishedNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutAssessmentNestedInput
@@ -1256,6 +1409,7 @@ export type AssessmentUpdateWithoutQuestionsInput = {
 export type AssessmentUncheckedUpdateWithoutQuestionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
@@ -1297,6 +1451,7 @@ export type AssessmentCreateWithoutAttemptsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chapter: Prisma.ChapterCreateNestedOneWithoutAssessmentsInput
+  lesson?: Prisma.LessonCreateNestedOneWithoutAssessmentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutAssessmentsCreatedInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutAssessmentsPublishedInput
   questions?: Prisma.QuestionCreateNestedManyWithoutAssessmentInput
@@ -1305,6 +1460,7 @@ export type AssessmentCreateWithoutAttemptsInput = {
 export type AssessmentUncheckedCreateWithoutAttemptsInput = {
   id?: string
   chapterId: string
+  lessonId?: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -1362,6 +1518,7 @@ export type AssessmentUpdateWithoutAttemptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapter?: Prisma.ChapterUpdateOneRequiredWithoutAssessmentsNestedInput
+  lesson?: Prisma.LessonUpdateOneWithoutAssessmentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutAssessmentsCreatedNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutAssessmentsPublishedNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutAssessmentNestedInput
@@ -1370,6 +1527,7 @@ export type AssessmentUpdateWithoutAttemptsInput = {
 export type AssessmentUncheckedUpdateWithoutAttemptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
@@ -1395,6 +1553,7 @@ export type AssessmentUncheckedUpdateWithoutAttemptsInput = {
 export type AssessmentCreateManyCreatedByInput = {
   id?: string
   chapterId: string
+  lessonId?: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -1418,6 +1577,7 @@ export type AssessmentCreateManyCreatedByInput = {
 export type AssessmentCreateManyPublishedByInput = {
   id?: string
   chapterId: string
+  lessonId?: string | null
   classId: string
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
@@ -1457,6 +1617,7 @@ export type AssessmentUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapter?: Prisma.ChapterUpdateOneRequiredWithoutAssessmentsNestedInput
+  lesson?: Prisma.LessonUpdateOneWithoutAssessmentsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutAssessmentsPublishedNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutAssessmentNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutAssessmentNestedInput
@@ -1465,6 +1626,7 @@ export type AssessmentUpdateWithoutCreatedByInput = {
 export type AssessmentUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
@@ -1490,6 +1652,7 @@ export type AssessmentUncheckedUpdateWithoutCreatedByInput = {
 export type AssessmentUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
@@ -1529,6 +1692,7 @@ export type AssessmentUpdateWithoutPublishedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapter?: Prisma.ChapterUpdateOneRequiredWithoutAssessmentsNestedInput
+  lesson?: Prisma.LessonUpdateOneWithoutAssessmentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutAssessmentsCreatedNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutAssessmentNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutAssessmentNestedInput
@@ -1537,6 +1701,7 @@ export type AssessmentUpdateWithoutPublishedByInput = {
 export type AssessmentUncheckedUpdateWithoutPublishedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
@@ -1562,6 +1727,7 @@ export type AssessmentUncheckedUpdateWithoutPublishedByInput = {
 export type AssessmentUncheckedUpdateManyWithoutPublishedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
@@ -1584,6 +1750,7 @@ export type AssessmentUncheckedUpdateManyWithoutPublishedByInput = {
 
 export type AssessmentCreateManyChapterInput = {
   id?: string
+  lessonId?: string | null
   kind: $Enums.AssessmentKind
   exerciseFormat?: $Enums.ExerciseFormat
   exercisePdfKey?: string | null
@@ -1622,6 +1789,7 @@ export type AssessmentUpdateWithoutChapterInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lesson?: Prisma.LessonUpdateOneWithoutAssessmentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutAssessmentsCreatedNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutAssessmentsPublishedNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutAssessmentNestedInput
@@ -1630,6 +1798,7 @@ export type AssessmentUpdateWithoutChapterInput = {
 
 export type AssessmentUncheckedUpdateWithoutChapterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
   exercisePdfKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1654,6 +1823,106 @@ export type AssessmentUncheckedUpdateWithoutChapterInput = {
 
 export type AssessmentUncheckedUpdateManyWithoutChapterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
+  exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
+  exercisePdfKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  exercisePdfName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctionPdfKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctionPdfName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  passingPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssessmentCreateManyLessonInput = {
+  id?: string
+  chapterId: string
+  classId: string
+  kind: $Enums.AssessmentKind
+  exerciseFormat?: $Enums.ExerciseFormat
+  exercisePdfKey?: string | null
+  exercisePdfName?: string | null
+  correctionPdfKey?: string | null
+  correctionPdfName?: string | null
+  title: string
+  instructions?: string | null
+  durationSeconds?: number | null
+  passingPercent?: number | null
+  position?: number
+  status?: $Enums.ContentStatus
+  version?: number
+  createdById: string
+  publishedById?: string | null
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssessmentUpdateWithoutLessonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
+  exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
+  exercisePdfKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  exercisePdfName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctionPdfKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctionPdfName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  passingPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chapter?: Prisma.ChapterUpdateOneRequiredWithoutAssessmentsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutAssessmentsCreatedNestedInput
+  publishedBy?: Prisma.UserUpdateOneWithoutAssessmentsPublishedNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutAssessmentNestedInput
+  attempts?: Prisma.AttemptUpdateManyWithoutAssessmentNestedInput
+}
+
+export type AssessmentUncheckedUpdateWithoutLessonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
+  exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
+  exercisePdfKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  exercisePdfName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctionPdfKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctionPdfName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  passingPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutAssessmentNestedInput
+  attempts?: Prisma.AttemptUncheckedUpdateManyWithoutAssessmentNestedInput
+}
+
+export type AssessmentUncheckedUpdateManyWithoutLessonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumAssessmentKindFieldUpdateOperationsInput | $Enums.AssessmentKind
   exerciseFormat?: Prisma.EnumExerciseFormatFieldUpdateOperationsInput | $Enums.ExerciseFormat
   exercisePdfKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1717,6 +1986,7 @@ export type AssessmentCountOutputTypeCountAttemptsArgs<ExtArgs extends runtime.T
 export type AssessmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   chapterId?: boolean
+  lessonId?: boolean
   classId?: boolean
   kind?: boolean
   exerciseFormat?: boolean
@@ -1737,6 +2007,7 @@ export type AssessmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   chapter?: boolean | Prisma.ChapterDefaultArgs<ExtArgs>
+  lesson?: boolean | Prisma.Assessment$lessonArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.Assessment$publishedByArgs<ExtArgs>
   questions?: boolean | Prisma.Assessment$questionsArgs<ExtArgs>
@@ -1747,6 +2018,7 @@ export type AssessmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type AssessmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   chapterId?: boolean
+  lessonId?: boolean
   classId?: boolean
   kind?: boolean
   exerciseFormat?: boolean
@@ -1767,6 +2039,7 @@ export type AssessmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   chapter?: boolean | Prisma.ChapterDefaultArgs<ExtArgs>
+  lesson?: boolean | Prisma.Assessment$lessonArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.Assessment$publishedByArgs<ExtArgs>
 }, ExtArgs["result"]["assessment"]>
@@ -1774,6 +2047,7 @@ export type AssessmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type AssessmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   chapterId?: boolean
+  lessonId?: boolean
   classId?: boolean
   kind?: boolean
   exerciseFormat?: boolean
@@ -1794,6 +2068,7 @@ export type AssessmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   chapter?: boolean | Prisma.ChapterDefaultArgs<ExtArgs>
+  lesson?: boolean | Prisma.Assessment$lessonArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.Assessment$publishedByArgs<ExtArgs>
 }, ExtArgs["result"]["assessment"]>
@@ -1801,6 +2076,7 @@ export type AssessmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type AssessmentSelectScalar = {
   id?: boolean
   chapterId?: boolean
+  lessonId?: boolean
   classId?: boolean
   kind?: boolean
   exerciseFormat?: boolean
@@ -1822,9 +2098,10 @@ export type AssessmentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AssessmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "chapterId" | "classId" | "kind" | "exerciseFormat" | "exercisePdfKey" | "exercisePdfName" | "correctionPdfKey" | "correctionPdfName" | "title" | "instructions" | "durationSeconds" | "passingPercent" | "position" | "status" | "version" | "createdById" | "publishedById" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["assessment"]>
+export type AssessmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "chapterId" | "lessonId" | "classId" | "kind" | "exerciseFormat" | "exercisePdfKey" | "exercisePdfName" | "correctionPdfKey" | "correctionPdfName" | "title" | "instructions" | "durationSeconds" | "passingPercent" | "position" | "status" | "version" | "createdById" | "publishedById" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["assessment"]>
 export type AssessmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chapter?: boolean | Prisma.ChapterDefaultArgs<ExtArgs>
+  lesson?: boolean | Prisma.Assessment$lessonArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.Assessment$publishedByArgs<ExtArgs>
   questions?: boolean | Prisma.Assessment$questionsArgs<ExtArgs>
@@ -1833,11 +2110,13 @@ export type AssessmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 export type AssessmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chapter?: boolean | Prisma.ChapterDefaultArgs<ExtArgs>
+  lesson?: boolean | Prisma.Assessment$lessonArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.Assessment$publishedByArgs<ExtArgs>
 }
 export type AssessmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chapter?: boolean | Prisma.ChapterDefaultArgs<ExtArgs>
+  lesson?: boolean | Prisma.Assessment$lessonArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.Assessment$publishedByArgs<ExtArgs>
 }
@@ -1846,6 +2125,7 @@ export type $AssessmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "Assessment"
   objects: {
     chapter: Prisma.$ChapterPayload<ExtArgs>
+    lesson: Prisma.$LessonPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs>
     publishedBy: Prisma.$UserPayload<ExtArgs> | null
     questions: Prisma.$QuestionPayload<ExtArgs>[]
@@ -1854,6 +2134,7 @@ export type $AssessmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     chapterId: string
+    lessonId: string | null
     classId: string
     kind: $Enums.AssessmentKind
     exerciseFormat: $Enums.ExerciseFormat
@@ -2268,6 +2549,7 @@ readonly fields: AssessmentFieldRefs;
 export interface Prisma__AssessmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   chapter<T extends Prisma.ChapterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChapterDefaultArgs<ExtArgs>>): Prisma.Prisma__ChapterClient<runtime.Types.Result.GetResult<Prisma.$ChapterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  lesson<T extends Prisma.Assessment$lessonArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assessment$lessonArgs<ExtArgs>>): Prisma.Prisma__LessonClient<runtime.Types.Result.GetResult<Prisma.$LessonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   publishedBy<T extends Prisma.Assessment$publishedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assessment$publishedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   questions<T extends Prisma.Assessment$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assessment$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2303,6 +2585,7 @@ export interface Prisma__AssessmentClient<T, Null = never, ExtArgs extends runti
 export interface AssessmentFieldRefs {
   readonly id: Prisma.FieldRef<"Assessment", 'String'>
   readonly chapterId: Prisma.FieldRef<"Assessment", 'String'>
+  readonly lessonId: Prisma.FieldRef<"Assessment", 'String'>
   readonly classId: Prisma.FieldRef<"Assessment", 'String'>
   readonly kind: Prisma.FieldRef<"Assessment", 'AssessmentKind'>
   readonly exerciseFormat: Prisma.FieldRef<"Assessment", 'ExerciseFormat'>
@@ -2720,6 +3003,25 @@ export type AssessmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Assessments to delete.
    */
   limit?: number
+}
+
+/**
+ * Assessment.lesson
+ */
+export type Assessment$lessonArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lesson
+   */
+  select?: Prisma.LessonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lesson
+   */
+  omit?: Prisma.LessonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonInclude<ExtArgs> | null
+  where?: Prisma.LessonWhereInput
 }
 
 /**

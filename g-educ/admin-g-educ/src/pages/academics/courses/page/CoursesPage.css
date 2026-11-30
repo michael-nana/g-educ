@@ -31,6 +31,8 @@
 
 .courses-table-card{background:var(--c-card);border-radius:18px;overflow:hidden}
 .table-scroll{overflow-x:auto}
+.table-scroll--five-rows{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.table-scroll--five-rows thead th{position:sticky;top:0;z-index:2;background:var(--c-card,#fff)}
 .courses-table{width:100%;min-width:760px;border-collapse:collapse;font-size:12.5px}
 .courses-table th{padding:14px 16px;text-align:left;color:var(--c-muted);font-size:11.5px;font-weight:500;border-bottom:1px solid var(--c-line)}
 .courses-table td{padding:14px 16px;vertical-align:middle;border-bottom:1px solid #f1f1ec}

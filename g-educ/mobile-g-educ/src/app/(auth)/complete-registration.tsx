@@ -18,6 +18,7 @@ import { authService } from '../../services/auth.service';
 import { useAppDialog } from '../../components/ui/AppDialog';
 import type { ClassItem } from '../../services/types';
 import { colors } from '../../theme/colors';
+import { SkeletonBlock } from '../../components/ui/Feedback';
 
 const TOTAL_STEPS = 3;
 
@@ -290,7 +291,12 @@ export default function CompleteRegistration() {
 
           {/* Classes */}
           {loadingClasses ? (
-            <ActivityIndicator color={colors.ink} style={s.loader} />
+            <View style={{ gap: 11, paddingVertical: 12 }}>
+              <SkeletonBlock width="38%" height={12} />
+              <View style={{ flexDirection: 'row', gap: 8 }}><SkeletonBlock width="28%" height={36} radius={18} /><SkeletonBlock width="28%" height={36} radius={18} /><SkeletonBlock width="28%" height={36} radius={18} /></View>
+              <SkeletonBlock width="31%" height={12} />
+              <View style={{ flexDirection: 'row', gap: 8 }}><SkeletonBlock width="22%" height={36} radius={18} /><SkeletonBlock width="22%" height={36} radius={18} /><SkeletonBlock width="22%" height={36} radius={18} /><SkeletonBlock width="22%" height={36} radius={18} /></View>
+            </View>
           ) : (
             <View accessibilityRole="radiogroup">
               {groups.college.length > 0 && (

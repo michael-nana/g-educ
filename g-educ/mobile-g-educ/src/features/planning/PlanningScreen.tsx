@@ -19,6 +19,7 @@ import { studentService } from '../../services/student.service';
 import { colors } from '../../theme/colors';
 import { createClientId } from '../../utils/ids';
 import { useAppDialog } from '../../components/ui/AppDialog';
+import { LoadingState } from '../../components/ui/Feedback';
 
 /* ---------- Dates (heure locale) ---------- */
 const STRIP_DAYS = 21; // 3 semaines à partir du lundi de la semaine en cours
@@ -238,7 +239,7 @@ export default function PlanningScreen() {
         </View>
 
         {loading ? (
-          <ActivityIndicator color={colors.ink} style={s.loader} />
+          <LoadingState />
         ) : error ? (
           <View style={s.errorBox}>
             <Text style={s.errorText}>{error}</Text>

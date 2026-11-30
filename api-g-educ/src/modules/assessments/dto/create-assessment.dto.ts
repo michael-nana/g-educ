@@ -5,6 +5,7 @@ import {
   IsEnum,
   IsOptional,
   IsString,
+  IsUUID,
   Max,
   Min,
   MinLength,
@@ -16,6 +17,10 @@ import { CreateQuestionDto } from './create-question.dto';
 import { ExerciseFormat } from '../../../generated/prisma/client';
 
 export class CreateAssessmentDto {
+  @IsOptional()
+  @IsUUID()
+  lessonId?: string;
+
   @IsOptional()
   @IsEnum(ExerciseFormat)
   exerciseFormat?: ExerciseFormat;

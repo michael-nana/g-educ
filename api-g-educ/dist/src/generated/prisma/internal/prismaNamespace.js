@@ -272,6 +272,7 @@ exports.LessonProgressScalarFieldEnum = {
 exports.AssessmentScalarFieldEnum = {
     id: 'id',
     chapterId: 'chapterId',
+    lessonId: 'lessonId',
     classId: 'classId',
     kind: 'kind',
     exerciseFormat: 'exerciseFormat',

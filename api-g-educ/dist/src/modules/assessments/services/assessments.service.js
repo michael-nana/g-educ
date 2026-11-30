@@ -33,6 +33,20 @@ let AssessmentsService = class AssessmentsService {
         this.gamificationService = gamificationService;
         this.uploadService = uploadService;
     }
+    async validateLessonLink(lessonId, chapterId, classId) {
+        const lesson = await this.prisma.lesson.findFirst({
+            where: {
+                id: lessonId,
+                chapterId,
+                classId,
+                status: { not: 'ARCHIVE' },
+            },
+            select: { id: true },
+        });
+        if (!lesson) {
+            throw new common_1.BadRequestException('La leçon associée doit appartenir au même chapitre.');
+        }
+    }
     async uploadExerciseFile(user, assessmentId, fileType, file) {
         if (!['EXERCISE', 'CORRECTION'].includes(fileType)) {
             throw new common_1.BadRequestException('Type de fichier invalide');
@@ -122,6 +136,9 @@ let AssessmentsService = class AssessmentsService {
         if (classSubject.classId !== chapter.classId) {
             throw new common_1.NotFoundException('Chapitre introuvable');
         }
+        if (dto.lessonId) {
+            await this.validateLessonLink(dto.lessonId, chapterId, chapter.classId);
+        }
         const title = dto.title.trim();
         if (kind === 'QUIZ' && dto.exerciseFormat === 'PDF') {
             throw new common_1.BadRequestException('Les quiz doivent conserver leur format questions');
@@ -149,6 +166,7 @@ let AssessmentsService = class AssessmentsService {
                 data: {
                     chapterId,
                     classId: chapter.classId,
+                    lessonId: dto.lessonId ?? null,
                     kind,
                     exerciseFormat,
                     title,
@@ -269,6 +287,7 @@ let AssessmentsService = class AssessmentsService {
             dto.passingPercent === undefined &&
             dto.position === undefined &&
             dto.exerciseFormat === undefined &&
+            dto.lessonId === undefined &&
             dto.questions === undefined) {
             throw new common_1.BadRequestException('Aucune modification fournie');
         }
@@ -277,6 +296,9 @@ let AssessmentsService = class AssessmentsService {
         }
         if (assessment.kind === 'QUIZ' && dto.exerciseFormat === 'PDF') {
             throw new common_1.BadRequestException('Les quiz doivent conserver leur format questions');
+        }
+        if (dto.lessonId) {
+            await this.validateLessonLink(dto.lessonId, assessment.chapterId, assessment.chapter.classId);
         }
         for (const question of dto.questions ?? []) {
             const correctCount = question.options.filter((option) => option.isCorrect).length;
@@ -309,6 +331,9 @@ let AssessmentsService = class AssessmentsService {
             }),
             ...(dto.exerciseFormat !== undefined && {
                 exerciseFormat: dto.exerciseFormat,
+            }),
+            ...(dto.lessonId !== undefined && {
+                lessonId: dto.lessonId,
             }),
         };
         return this.prisma.$transaction(async (tx) => {
@@ -397,6 +422,7 @@ let AssessmentsService = class AssessmentsService {
             },
             select: {
                 id: true,
+                lessonId: true,
                 kind: true,
                 exerciseFormat: true,
                 title: true,
@@ -455,6 +481,7 @@ let AssessmentsService = class AssessmentsService {
             },
             select: {
                 id: true,
+                lessonId: true,
                 kind: true,
                 exerciseFormat: true,
                 title: true,
@@ -806,8 +833,9 @@ let AssessmentsService = class AssessmentsService {
         });
         const durationSeconds = Math.floor(elapsedMilliseconds / 1000);
         let attemptId;
+        let streakActivity;
         try {
-            attemptId = await this.prisma.$transaction(async (tx) => {
+            const submission = await this.prisma.$transaction(async (tx) => {
                 const attempt = await tx.attempt.create({
                     data: {
                         userId: user.id,
@@ -843,7 +871,7 @@ let AssessmentsService = class AssessmentsService {
                         },
                     });
                 }
-                await this.gamificationService.recordActivity(tx, {
+                const activity = await this.gamificationService.recordActivity(tx, {
                     userId: user.id,
                     clientId: dto.clientId,
                     type: assessment.kind === 'EXERCICE'
@@ -853,8 +881,10 @@ let AssessmentsService = class AssessmentsService {
                     refId: assessment.id,
                     occurredAt: submittedAt,
                 });
-                return attempt.id;
+                return { attemptId: attempt.id, activity };
             });
+            attemptId = submission.attemptId;
+            streakActivity = submission.activity;
         }
         catch (error) {
             if (typeof error === 'object' &&
@@ -885,7 +915,8 @@ let AssessmentsService = class AssessmentsService {
             }
             throw error;
         }
-        return this.findMyAttemptById(user, attemptId);
+        const completedAttempt = await this.findMyAttemptById(user, attemptId);
+        return { ...completedAttempt, activity: streakActivity };
     }
     async findMyAttempts(user, filters) {
         if (user.role !== 'ELEVE') {

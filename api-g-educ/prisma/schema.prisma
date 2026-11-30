@@ -489,6 +489,7 @@ model Lesson {
   assets      LessonAsset[]
   progress    LessonProgress[]
   favorites   LessonFavorite[]
+  assessments Assessment[]
 
   @@index([chapterId, position])
   @@index([classId, status, updatedAt])
@@ -550,6 +551,7 @@ model LessonProgress {
 model Assessment {
   id              String         @id @default(uuid()) @db.Uuid
   chapterId       String         @db.Uuid
+  lessonId        String?        @db.Uuid
   classId         String         @db.Uuid
   kind            AssessmentKind
   exerciseFormat  ExerciseFormat @default(TEXTE)
@@ -571,12 +573,14 @@ model Assessment {
   updatedAt       DateTime       @updatedAt
 
   chapter     Chapter    @relation(fields: [chapterId, classId], references: [id, classId])
+  lesson      Lesson?    @relation(fields: [lessonId], references: [id], onDelete: SetNull)
   createdBy   User       @relation("AssessmentCreator", fields: [createdById], references: [id])
   publishedBy User?      @relation("AssessmentPublisher", fields: [publishedById], references: [id])
   questions   Question[]
   attempts    Attempt[]
 
   @@index([chapterId, kind, position])
+  @@index([lessonId, kind, status])
   @@index([classId, status, updatedAt])
   @@map("assessments")
 }

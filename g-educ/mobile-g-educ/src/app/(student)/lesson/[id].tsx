@@ -114,6 +114,25 @@ export default function LessonDetail() {
       {data?.type === 'VIDEO' && !videoSource && <Panel><Text style={styles.prose}>La vidéo de cette leçon n’est pas encore disponible.</Text></Panel>}
       {data?.type === 'PDF' && data.assets?.length ? data.assets.map(asset => <View key={asset.id}><Pressable onPress={() => router.push({ pathname: '/(student)/pdf/[id]', params: { id: asset.id, lessonId: data.id, url: asset.downloadUrl, title: asset.name ?? data.title } })}><Panel style={styles.document}><View style={styles.pdfIcon}><Text style={styles.pdfText}>PDF</Text></View><View style={{ flex: 1 }}><Text style={styles.documentTitle}>{asset.name ?? 'Lire le document'}</Text><Text style={styles.documentSubtitle}>Lire dans l’application</Text></View><Text style={styles.open}>↗</Text></Panel></Pressable><OfflineDownloadButton downloadKey={asset.id} lessonId={data.id} title={asset.name ?? data.title} kind="PDF" url={asset.downloadUrl} mimeType={asset.mimeType ?? 'application/pdf'} /></View>) : null}
       {data?.type === 'VIDEO' && upNextVideos.length > 0 && <View style={{ marginTop: 20, marginBottom: 10 }}><Text style={{ color: colors.textSecondary, fontSize: 10, fontWeight: '800', letterSpacing: 1, marginBottom: 8 }}>VIDÉOS À SUIVRE</Text>{upNextVideos.map((video, index) => <Pressable key={video.id} onPress={() => router.replace({ pathname: '/(student)/lesson/[id]', params: { id: video.id } })} style={({ pressed }) => [{ minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 14, backgroundColor: colors.soft, marginBottom: 8 }, pressed && { opacity: .7 }]}><View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: '#fff', fontSize: 13 }}>▶</Text></View><View style={{ flex: 1 }}><Text numberOfLines={2} style={{ color: colors.ink, fontSize: 13, fontWeight: '700', lineHeight: 18 }}>{video.title}</Text><Text style={{ color: colors.textSecondary, fontSize: 10, marginTop: 4 }}>{video.durationSeconds ? `${Math.max(1, Math.round(video.durationSeconds / 60))} min` : `Vidéo ${index + 1}`}</Text></View><Text style={{ color: colors.textSecondary, fontSize: 24 }}>›</Text></Pressable>)}</View>}
+      {!!data?.assessments?.length && <View style={{ marginTop: 18 }}>
+        <Text style={{ color: colors.textSecondary, fontSize: 10, fontWeight: '800', letterSpacing: 1, marginBottom: 8 }}>EXERCICES DE CETTE LEÇON</Text>
+        {data.assessments.map((assessment) => <Pressable
+          key={assessment.id}
+          accessibilityRole="button"
+          onPress={() => router.push({ pathname: '/(student)/assessment/[id]', params: { id: assessment.id } })}
+        >
+          <Panel style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+            <View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: colors.soft, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ color: colors.ink, fontSize: 17, fontWeight: '800' }}>✎</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: colors.ink, fontSize: 13, fontWeight: '700' }}>{assessment.title}</Text>
+              <Text style={{ color: colors.textSecondary, fontSize: 10, marginTop: 4 }}>{assessment.exerciseFormat === 'PDF' ? 'Exercice PDF' : 'Exercice'}{assessment._count?.questions ? ` · ${assessment._count.questions} question${assessment._count.questions > 1 ? 's' : ''}` : ''}</Text>
+            </View>
+            <Text style={{ color: colors.textSecondary, fontSize: 22 }}>›</Text>
+          </Panel>
+        </Pressable>)}
+      </View>}
       {!!data?.contentMarkdown && <Panel style={styles.content}><Markdown content={data.contentMarkdown} /></Panel>}
       {!data?.contentMarkdown && !data?.assets?.length && data?.type !== 'VIDEO' && <Panel><Markdown content="" /></Panel>}
       {(data?.myProgress?.progressPercent || (data?.type === 'VIDEO' && videoProgress > 0)) ? <Panel style={styles.progressPanel}><Text style={styles.progressLabel}>TA PROGRESSION</Text><View style={styles.track}><View style={[styles.fill, { width: `${Math.min(data?.type === 'VIDEO' ? videoProgress : data?.myProgress?.progressPercent ?? 0, 100)}%` }]} /></View><Text style={styles.progressValue}>{data?.type === 'VIDEO' ? videoProgress : data?.myProgress?.progressPercent}% consulté</Text></Panel> : null}

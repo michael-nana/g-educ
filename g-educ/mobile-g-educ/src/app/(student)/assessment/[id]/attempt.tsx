@@ -35,7 +35,19 @@ export default function AttemptScreen() {
     submitting.current = true; setBusy(true); setSubmitError('');
     try {
       const result = await studentService.submitAttempt(id, { clientId, startedAt, answers: questions.map(q => ({ questionId: q.id, optionIds: isExercise ? [] : answers[q.id] ?? [], ...(isExercise ? { responseText: responses[q.id] ?? '' } : {}) })) });
-      router.replace({ pathname: '/(student)/attempts/[id]', params: { id: result.id } });
+      if (result.activity?.streakUpdated && (result.activity.currentStreak ?? 0) > 0) {
+        const currentStreak = result.activity.currentStreak ?? 1;
+        router.replace({
+          pathname: '/(student)/streak',
+          params: {
+            celebrate: '1',
+            from: String(Math.max(0, currentStreak - 1)),
+            to: String(currentStreak),
+          },
+        });
+      } else {
+        router.replace({ pathname: '/(student)/attempts/[id]', params: { id: result.id } });
+      }
     } catch (e) { submitting.current = false; setBusy(false); setSubmitError(e instanceof Error ? e.message : 'Envoi impossible.'); }
   }
   submitRef.current = submit;

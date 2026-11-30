@@ -3239,6 +3239,7 @@ export type LessonProgressScalarFieldEnum = (typeof LessonProgressScalarFieldEnu
 export declare const AssessmentScalarFieldEnum: {
     readonly id: "id";
     readonly chapterId: "chapterId";
+    readonly lessonId: "lessonId";
     readonly classId: "classId";
     readonly kind: "kind";
     readonly exerciseFormat: "exerciseFormat";

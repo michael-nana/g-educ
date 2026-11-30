@@ -6,6 +6,7 @@ import {
 import type { FormEvent } from 'react';
 
 import ConfirmationModal from '../../../../components/common/ConfirmationModal';
+import { FiveRowTableScroll } from '../../../../components/common/FiveRowTableScroll';
 import Modal from '../../../../components/common/Modal';
 import { assessmentsService } from '../../../../services/assessments.service';
 import type {
@@ -18,6 +19,8 @@ import type {
 } from '../../../../services/assessments.types';
 import { chaptersService } from '../../../../services/chapters.service';
 import type { Chapter } from '../../../../services/chapters.types';
+import { lessonsService } from '../../../../services/lessons.service';
+import type { Lesson } from '../../../../services/lessons.types';
 
 import './AssessmentsPage.css';
 
@@ -45,6 +48,7 @@ interface AssessmentForm {
   exerciseFormat: 'TEXTE' | 'PDF';
   exercisePdfFile: File | null;
   correctionPdfFile: File | null;
+  lessonId: string;
   title: string;
   instructions: string;
   durationMinutes: string;
@@ -90,6 +94,7 @@ function createEmptyForm(): AssessmentForm {
     exerciseFormat: 'TEXTE',
     exercisePdfFile: null,
     correctionPdfFile: null,
+    lessonId: '',
     title: '',
     instructions: '',
     durationMinutes: '',
@@ -143,6 +148,7 @@ function getFormFromAssessment(assessment: Assessment): AssessmentForm {
     exerciseFormat: assessment.exerciseFormat ?? 'TEXTE',
     exercisePdfFile: null,
     correctionPdfFile: null,
+    lessonId: assessment.lessonId ?? '',
     title: assessment.title,
     instructions: assessment.instructions ?? '',
     durationMinutes:
@@ -177,6 +183,7 @@ export default function AssessmentsPage({
   initialKindFilter = 'TOUS',
 }: AssessmentsPageProps) {
   const [chapters, setChapters] = useState<Chapter[]>([]);
+  const [chapterLessons, setChapterLessons] = useState<Lesson[]>([]);
   const [assessments, setAssessments] = useState<Assessment[]>([]);
   const [selectedChapterId, setSelectedChapterId] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('TOUS');
@@ -243,6 +250,17 @@ export default function AssessmentsPage({
   useEffect(() => {
     if (!selectedChapterId) return;
     let active = true;
+
+    void lessonsService
+      .findAll()
+      .then((result) => {
+        if (active) {
+          setChapterLessons(result.filter((lesson) => lesson.chapterId === selectedChapterId));
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) setPageError(getErrorMessage(error));
+      });
 
     void assessmentsService
       .findForChapter(selectedChapterId)
@@ -527,6 +545,7 @@ export default function AssessmentsPage({
     try {
       if (editingAssessment) {
         const payload: UpdateAssessmentDto = {
+          lessonId: form.lessonId || null,
           ...(exerciseEditor ? { exerciseFormat: form.exerciseFormat } : {}),
           title,
           instructions: form.instructions.trim(),
@@ -583,6 +602,7 @@ export default function AssessmentsPage({
           return;
         }
         const payload: CreateAssessmentDto = {
+          ...(form.lessonId ? { lessonId: form.lessonId } : {}),
           ...(newKind === 'EXERCICE' ? { exerciseFormat: form.exerciseFormat } : {}),
           title,
           instructions: form.instructions.trim(),
@@ -834,7 +854,7 @@ export default function AssessmentsPage({
             Aucune évaluation ne correspond à ces filtres dans ce chapitre.
           </div>
         ) : (
-          <div className="table-scroll">
+          <FiveRowTableScroll rowCount={visibleAssessments.length}>
             <table className="courses-table assessments-table">
               <thead>
                 <tr>
@@ -941,7 +961,7 @@ export default function AssessmentsPage({
                 ))}
               </tbody>
             </table>
-          </div>
+          </FiveRowTableScroll>
         )}
         <footer className="table-footer">
           {visibleAssessments.length} sur {kindAssessments.length} évaluation(s)
@@ -1042,6 +1062,26 @@ export default function AssessmentsPage({
                       required
                     />
                   </label>
+                  {exerciseEditorMode && <label className="field">
+                    <span>Leçon associée (facultatif)</span>
+                    <select
+                      value={form.lessonId}
+                      onChange={(event) =>
+                        setForm((current) => ({
+                          ...current,
+                          lessonId: event.target.value,
+                        }))
+                      }
+                    >
+                      <option value="">Aucune leçon associée</option>
+                      {chapterLessons.map((lesson) => (
+                        <option key={lesson.id} value={lesson.id}>
+                          {lesson.title}
+                        </option>
+                      ))}
+                    </select>
+                    <small>L’exercice apparaîtra dans la leçon choisie, en plus de la liste des exercices.</small>
+                  </label>}
                   <label className="field">
                     <span>Consignes</span>
                     <textarea

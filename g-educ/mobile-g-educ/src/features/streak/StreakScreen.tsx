@@ -2,12 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useRemoteData } from '../../hooks/useRemoteData';
 import { studentService } from '../../services/student.service';
 import { colors } from '../../theme/colors';
+import { LoadingState } from '../../components/ui/Feedback';
 
 /* ---------- Dates (en UTC, comme l'ancienne version) ---------- */
 const DAY = 86_400_000;
@@ -150,9 +151,7 @@ export default function StreakScreen() {
       </View>
 
       {loading ? (
-        <View style={s.center}>
-          <ActivityIndicator color="#fff" />
-        </View>
+        <LoadingState variant="dark" />
       ) : error || !data ? (
         <View style={s.center}>
           <Text style={s.errorText}>{error ?? 'Aucune activité à afficher.'}</Text>

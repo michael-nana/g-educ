@@ -162,6 +162,16 @@ export declare class LessonsController {
             lastPositionSeconds: number | null;
             completedAt: Date | null;
         } | null;
+        assessments: {
+            id: string;
+            title: string;
+            kind: import("../../../generated/prisma/enums").AssessmentKind;
+            exerciseFormat: import("../../../generated/prisma/enums").ExerciseFormat;
+            instructions: string | null;
+            _count: {
+                questions: number;
+            };
+        }[];
     }>;
     addFavorite(user: any, id: string): Promise<{
         lessonId: string;

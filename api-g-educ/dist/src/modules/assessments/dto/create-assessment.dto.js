@@ -15,6 +15,7 @@ const class_transformer_1 = require("class-transformer");
 const create_question_dto_1 = require("./create-question.dto");
 const client_1 = require("../../../generated/prisma/client");
 class CreateAssessmentDto {
+    lessonId;
     exerciseFormat;
     title;
     instructions;
@@ -24,6 +25,11 @@ class CreateAssessmentDto {
     questions;
 }
 exports.CreateAssessmentDto = CreateAssessmentDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], CreateAssessmentDto.prototype, "lessonId", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsEnum)(client_1.ExerciseFormat),

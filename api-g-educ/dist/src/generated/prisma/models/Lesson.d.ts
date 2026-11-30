@@ -219,6 +219,7 @@ export type LessonWhereInput = {
     assets?: Prisma.LessonAssetListRelationFilter;
     progress?: Prisma.LessonProgressListRelationFilter;
     favorites?: Prisma.LessonFavoriteListRelationFilter;
+    assessments?: Prisma.AssessmentListRelationFilter;
 };
 export type LessonOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
@@ -243,6 +244,7 @@ export type LessonOrderByWithRelationInput = {
     assets?: Prisma.LessonAssetOrderByRelationAggregateInput;
     progress?: Prisma.LessonProgressOrderByRelationAggregateInput;
     favorites?: Prisma.LessonFavoriteOrderByRelationAggregateInput;
+    assessments?: Prisma.AssessmentOrderByRelationAggregateInput;
 };
 export type LessonWhereUniqueInput = Prisma.AtLeast<{
     id?: string;
@@ -270,6 +272,7 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
     assets?: Prisma.LessonAssetListRelationFilter;
     progress?: Prisma.LessonProgressListRelationFilter;
     favorites?: Prisma.LessonFavoriteListRelationFilter;
+    assessments?: Prisma.AssessmentListRelationFilter;
 }, "id">;
 export type LessonOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
@@ -334,6 +337,7 @@ export type LessonCreateInput = {
     assets?: Prisma.LessonAssetCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentCreateNestedManyWithoutLessonInput;
 };
 export type LessonUncheckedCreateInput = {
     id?: string;
@@ -355,6 +359,7 @@ export type LessonUncheckedCreateInput = {
     assets?: Prisma.LessonAssetUncheckedCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteUncheckedCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutLessonInput;
 };
 export type LessonUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -375,6 +380,7 @@ export type LessonUpdateInput = {
     assets?: Prisma.LessonAssetUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -396,6 +402,7 @@ export type LessonUncheckedUpdateInput = {
     assets?: Prisma.LessonAssetUncheckedUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUncheckedUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutLessonNestedInput;
 };
 export type LessonCreateManyInput = {
     id?: string;
@@ -522,6 +529,10 @@ export type LessonSumOrderByAggregateInput = {
 export type LessonScalarRelationFilter = {
     is?: Prisma.LessonWhereInput;
     isNot?: Prisma.LessonWhereInput;
+};
+export type LessonNullableScalarRelationFilter = {
+    is?: Prisma.LessonWhereInput | null;
+    isNot?: Prisma.LessonWhereInput | null;
 };
 export type LessonCreateNestedManyWithoutCreatedByInput = {
     create?: Prisma.XOR<Prisma.LessonCreateWithoutCreatedByInput, Prisma.LessonUncheckedCreateWithoutCreatedByInput> | Prisma.LessonCreateWithoutCreatedByInput[] | Prisma.LessonUncheckedCreateWithoutCreatedByInput[];
@@ -676,6 +687,20 @@ export type LessonUpdateOneRequiredWithoutProgressNestedInput = {
     connect?: Prisma.LessonWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutProgressInput, Prisma.LessonUpdateWithoutProgressInput>, Prisma.LessonUncheckedUpdateWithoutProgressInput>;
 };
+export type LessonCreateNestedOneWithoutAssessmentsInput = {
+    create?: Prisma.XOR<Prisma.LessonCreateWithoutAssessmentsInput, Prisma.LessonUncheckedCreateWithoutAssessmentsInput>;
+    connectOrCreate?: Prisma.LessonCreateOrConnectWithoutAssessmentsInput;
+    connect?: Prisma.LessonWhereUniqueInput;
+};
+export type LessonUpdateOneWithoutAssessmentsNestedInput = {
+    create?: Prisma.XOR<Prisma.LessonCreateWithoutAssessmentsInput, Prisma.LessonUncheckedCreateWithoutAssessmentsInput>;
+    connectOrCreate?: Prisma.LessonCreateOrConnectWithoutAssessmentsInput;
+    upsert?: Prisma.LessonUpsertWithoutAssessmentsInput;
+    disconnect?: Prisma.LessonWhereInput | boolean;
+    delete?: Prisma.LessonWhereInput | boolean;
+    connect?: Prisma.LessonWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutAssessmentsInput, Prisma.LessonUpdateWithoutAssessmentsInput>, Prisma.LessonUncheckedUpdateWithoutAssessmentsInput>;
+};
 export type LessonCreateWithoutCreatedByInput = {
     id?: string;
     title: string;
@@ -694,6 +719,7 @@ export type LessonCreateWithoutCreatedByInput = {
     assets?: Prisma.LessonAssetCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentCreateNestedManyWithoutLessonInput;
 };
 export type LessonUncheckedCreateWithoutCreatedByInput = {
     id?: string;
@@ -714,6 +740,7 @@ export type LessonUncheckedCreateWithoutCreatedByInput = {
     assets?: Prisma.LessonAssetUncheckedCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteUncheckedCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutLessonInput;
 };
 export type LessonCreateOrConnectWithoutCreatedByInput = {
     where: Prisma.LessonWhereUniqueInput;
@@ -741,6 +768,7 @@ export type LessonCreateWithoutPublishedByInput = {
     assets?: Prisma.LessonAssetCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentCreateNestedManyWithoutLessonInput;
 };
 export type LessonUncheckedCreateWithoutPublishedByInput = {
     id?: string;
@@ -761,6 +789,7 @@ export type LessonUncheckedCreateWithoutPublishedByInput = {
     assets?: Prisma.LessonAssetUncheckedCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteUncheckedCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutLessonInput;
 };
 export type LessonCreateOrConnectWithoutPublishedByInput = {
     where: Prisma.LessonWhereUniqueInput;
@@ -835,6 +864,7 @@ export type LessonCreateWithoutChapterInput = {
     assets?: Prisma.LessonAssetCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentCreateNestedManyWithoutLessonInput;
 };
 export type LessonUncheckedCreateWithoutChapterInput = {
     id?: string;
@@ -854,6 +884,7 @@ export type LessonUncheckedCreateWithoutChapterInput = {
     assets?: Prisma.LessonAssetUncheckedCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteUncheckedCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutLessonInput;
 };
 export type LessonCreateOrConnectWithoutChapterInput = {
     where: Prisma.LessonWhereUniqueInput;
@@ -894,6 +925,7 @@ export type LessonCreateWithoutAssetsInput = {
     publishedBy?: Prisma.UserCreateNestedOneWithoutLessonsPublishedInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentCreateNestedManyWithoutLessonInput;
 };
 export type LessonUncheckedCreateWithoutAssetsInput = {
     id?: string;
@@ -914,6 +946,7 @@ export type LessonUncheckedCreateWithoutAssetsInput = {
     updatedAt?: Date | string;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteUncheckedCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutLessonInput;
 };
 export type LessonCreateOrConnectWithoutAssetsInput = {
     where: Prisma.LessonWhereUniqueInput;
@@ -946,6 +979,7 @@ export type LessonUpdateWithoutAssetsInput = {
     publishedBy?: Prisma.UserUpdateOneWithoutLessonsPublishedNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateWithoutAssetsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -966,6 +1000,7 @@ export type LessonUncheckedUpdateWithoutAssetsInput = {
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUncheckedUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutLessonNestedInput;
 };
 export type LessonCreateWithoutFavoritesInput = {
     id?: string;
@@ -985,6 +1020,7 @@ export type LessonCreateWithoutFavoritesInput = {
     publishedBy?: Prisma.UserCreateNestedOneWithoutLessonsPublishedInput;
     assets?: Prisma.LessonAssetCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentCreateNestedManyWithoutLessonInput;
 };
 export type LessonUncheckedCreateWithoutFavoritesInput = {
     id?: string;
@@ -1005,6 +1041,7 @@ export type LessonUncheckedCreateWithoutFavoritesInput = {
     updatedAt?: Date | string;
     assets?: Prisma.LessonAssetUncheckedCreateNestedManyWithoutLessonInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutLessonInput;
 };
 export type LessonCreateOrConnectWithoutFavoritesInput = {
     where: Prisma.LessonWhereUniqueInput;
@@ -1037,6 +1074,7 @@ export type LessonUpdateWithoutFavoritesInput = {
     publishedBy?: Prisma.UserUpdateOneWithoutLessonsPublishedNestedInput;
     assets?: Prisma.LessonAssetUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateWithoutFavoritesInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1057,6 +1095,7 @@ export type LessonUncheckedUpdateWithoutFavoritesInput = {
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     assets?: Prisma.LessonAssetUncheckedUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutLessonNestedInput;
 };
 export type LessonCreateWithoutProgressInput = {
     id?: string;
@@ -1076,6 +1115,7 @@ export type LessonCreateWithoutProgressInput = {
     publishedBy?: Prisma.UserCreateNestedOneWithoutLessonsPublishedInput;
     assets?: Prisma.LessonAssetCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentCreateNestedManyWithoutLessonInput;
 };
 export type LessonUncheckedCreateWithoutProgressInput = {
     id?: string;
@@ -1096,6 +1136,7 @@ export type LessonUncheckedCreateWithoutProgressInput = {
     updatedAt?: Date | string;
     assets?: Prisma.LessonAssetUncheckedCreateNestedManyWithoutLessonInput;
     favorites?: Prisma.LessonFavoriteUncheckedCreateNestedManyWithoutLessonInput;
+    assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutLessonInput;
 };
 export type LessonCreateOrConnectWithoutProgressInput = {
     where: Prisma.LessonWhereUniqueInput;
@@ -1128,6 +1169,7 @@ export type LessonUpdateWithoutProgressInput = {
     publishedBy?: Prisma.UserUpdateOneWithoutLessonsPublishedNestedInput;
     assets?: Prisma.LessonAssetUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateWithoutProgressInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1147,6 +1189,102 @@ export type LessonUncheckedUpdateWithoutProgressInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     assets?: Prisma.LessonAssetUncheckedUpdateManyWithoutLessonNestedInput;
+    favorites?: Prisma.LessonFavoriteUncheckedUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutLessonNestedInput;
+};
+export type LessonCreateWithoutAssessmentsInput = {
+    id?: string;
+    title: string;
+    type: $Enums.LessonType;
+    contentMarkdown?: string | null;
+    videoUrl?: string | null;
+    durationSeconds?: number | null;
+    position?: number;
+    status?: $Enums.ContentStatus;
+    version?: number;
+    publishedAt?: Date | string | null;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    chapter: Prisma.ChapterCreateNestedOneWithoutLessonsInput;
+    createdBy: Prisma.UserCreateNestedOneWithoutLessonsCreatedInput;
+    publishedBy?: Prisma.UserCreateNestedOneWithoutLessonsPublishedInput;
+    assets?: Prisma.LessonAssetCreateNestedManyWithoutLessonInput;
+    progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
+    favorites?: Prisma.LessonFavoriteCreateNestedManyWithoutLessonInput;
+};
+export type LessonUncheckedCreateWithoutAssessmentsInput = {
+    id?: string;
+    chapterId: string;
+    classId: string;
+    title: string;
+    type: $Enums.LessonType;
+    contentMarkdown?: string | null;
+    videoUrl?: string | null;
+    durationSeconds?: number | null;
+    position?: number;
+    status?: $Enums.ContentStatus;
+    version?: number;
+    createdById: string;
+    publishedById?: string | null;
+    publishedAt?: Date | string | null;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    assets?: Prisma.LessonAssetUncheckedCreateNestedManyWithoutLessonInput;
+    progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
+    favorites?: Prisma.LessonFavoriteUncheckedCreateNestedManyWithoutLessonInput;
+};
+export type LessonCreateOrConnectWithoutAssessmentsInput = {
+    where: Prisma.LessonWhereUniqueInput;
+    create: Prisma.XOR<Prisma.LessonCreateWithoutAssessmentsInput, Prisma.LessonUncheckedCreateWithoutAssessmentsInput>;
+};
+export type LessonUpsertWithoutAssessmentsInput = {
+    update: Prisma.XOR<Prisma.LessonUpdateWithoutAssessmentsInput, Prisma.LessonUncheckedUpdateWithoutAssessmentsInput>;
+    create: Prisma.XOR<Prisma.LessonCreateWithoutAssessmentsInput, Prisma.LessonUncheckedCreateWithoutAssessmentsInput>;
+    where?: Prisma.LessonWhereInput;
+};
+export type LessonUpdateToOneWithWhereWithoutAssessmentsInput = {
+    where?: Prisma.LessonWhereInput;
+    data: Prisma.XOR<Prisma.LessonUpdateWithoutAssessmentsInput, Prisma.LessonUncheckedUpdateWithoutAssessmentsInput>;
+};
+export type LessonUpdateWithoutAssessmentsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    type?: Prisma.EnumLessonTypeFieldUpdateOperationsInput | $Enums.LessonType;
+    contentMarkdown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    position?: Prisma.IntFieldUpdateOperationsInput | number;
+    status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus;
+    version?: Prisma.IntFieldUpdateOperationsInput | number;
+    publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    chapter?: Prisma.ChapterUpdateOneRequiredWithoutLessonsNestedInput;
+    createdBy?: Prisma.UserUpdateOneRequiredWithoutLessonsCreatedNestedInput;
+    publishedBy?: Prisma.UserUpdateOneWithoutLessonsPublishedNestedInput;
+    assets?: Prisma.LessonAssetUpdateManyWithoutLessonNestedInput;
+    progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
+    favorites?: Prisma.LessonFavoriteUpdateManyWithoutLessonNestedInput;
+};
+export type LessonUncheckedUpdateWithoutAssessmentsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    chapterId?: Prisma.StringFieldUpdateOperationsInput | string;
+    classId?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    type?: Prisma.EnumLessonTypeFieldUpdateOperationsInput | $Enums.LessonType;
+    contentMarkdown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    position?: Prisma.IntFieldUpdateOperationsInput | number;
+    status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus;
+    version?: Prisma.IntFieldUpdateOperationsInput | number;
+    createdById?: Prisma.StringFieldUpdateOperationsInput | string;
+    publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    assets?: Prisma.LessonAssetUncheckedUpdateManyWithoutLessonNestedInput;
+    progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUncheckedUpdateManyWithoutLessonNestedInput;
 };
 export type LessonCreateManyCreatedByInput = {
@@ -1201,6 +1339,7 @@ export type LessonUpdateWithoutCreatedByInput = {
     assets?: Prisma.LessonAssetUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateWithoutCreatedByInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1221,6 +1360,7 @@ export type LessonUncheckedUpdateWithoutCreatedByInput = {
     assets?: Prisma.LessonAssetUncheckedUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUncheckedUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateManyWithoutCreatedByInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1257,6 +1397,7 @@ export type LessonUpdateWithoutPublishedByInput = {
     assets?: Prisma.LessonAssetUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateWithoutPublishedByInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1277,6 +1418,7 @@ export type LessonUncheckedUpdateWithoutPublishedByInput = {
     assets?: Prisma.LessonAssetUncheckedUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUncheckedUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateManyWithoutPublishedByInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1329,6 +1471,7 @@ export type LessonUpdateWithoutChapterInput = {
     assets?: Prisma.LessonAssetUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateWithoutChapterInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1348,6 +1491,7 @@ export type LessonUncheckedUpdateWithoutChapterInput = {
     assets?: Prisma.LessonAssetUncheckedUpdateManyWithoutLessonNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
     favorites?: Prisma.LessonFavoriteUncheckedUpdateManyWithoutLessonNestedInput;
+    assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutLessonNestedInput;
 };
 export type LessonUncheckedUpdateManyWithoutChapterInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1369,11 +1513,13 @@ export type LessonCountOutputType = {
     assets: number;
     progress: number;
     favorites: number;
+    assessments: number;
 };
 export type LessonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     assets?: boolean | LessonCountOutputTypeCountAssetsArgs;
     progress?: boolean | LessonCountOutputTypeCountProgressArgs;
     favorites?: boolean | LessonCountOutputTypeCountFavoritesArgs;
+    assessments?: boolean | LessonCountOutputTypeCountAssessmentsArgs;
 };
 export type LessonCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.LessonCountOutputTypeSelect<ExtArgs> | null;
@@ -1386,6 +1532,9 @@ export type LessonCountOutputTypeCountProgressArgs<ExtArgs extends runtime.Types
 };
 export type LessonCountOutputTypeCountFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.LessonFavoriteWhereInput;
+};
+export type LessonCountOutputTypeCountAssessmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.AssessmentWhereInput;
 };
 export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -1410,6 +1559,7 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assets?: boolean | Prisma.Lesson$assetsArgs<ExtArgs>;
     progress?: boolean | Prisma.Lesson$progressArgs<ExtArgs>;
     favorites?: boolean | Prisma.Lesson$favoritesArgs<ExtArgs>;
+    assessments?: boolean | Prisma.Lesson$assessmentsArgs<ExtArgs>;
     _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["lesson"]>;
 export type LessonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1480,6 +1630,7 @@ export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     assets?: boolean | Prisma.Lesson$assetsArgs<ExtArgs>;
     progress?: boolean | Prisma.Lesson$progressArgs<ExtArgs>;
     favorites?: boolean | Prisma.Lesson$favoritesArgs<ExtArgs>;
+    assessments?: boolean | Prisma.Lesson$assessmentsArgs<ExtArgs>;
     _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type LessonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1501,6 +1652,7 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
         assets: Prisma.$LessonAssetPayload<ExtArgs>[];
         progress: Prisma.$LessonProgressPayload<ExtArgs>[];
         favorites: Prisma.$LessonFavoritePayload<ExtArgs>[];
+        assessments: Prisma.$AssessmentPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
@@ -1577,6 +1729,7 @@ export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.T
     assets<T extends Prisma.Lesson$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     progress<T extends Prisma.Lesson$progressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$progressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     favorites<T extends Prisma.Lesson$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    assessments<T extends Prisma.Lesson$assessmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$assessmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssessmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
     catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>;
     finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>;
@@ -1737,6 +1890,17 @@ export type Lesson$favoritesArgs<ExtArgs extends runtime.Types.Extensions.Intern
     take?: number;
     skip?: number;
     distinct?: Prisma.LessonFavoriteScalarFieldEnum | Prisma.LessonFavoriteScalarFieldEnum[];
+};
+export type Lesson$assessmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    select?: Prisma.AssessmentSelect<ExtArgs> | null;
+    omit?: Prisma.AssessmentOmit<ExtArgs> | null;
+    include?: Prisma.AssessmentInclude<ExtArgs> | null;
+    where?: Prisma.AssessmentWhereInput;
+    orderBy?: Prisma.AssessmentOrderByWithRelationInput | Prisma.AssessmentOrderByWithRelationInput[];
+    cursor?: Prisma.AssessmentWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.AssessmentScalarFieldEnum | Prisma.AssessmentScalarFieldEnum[];
 };
 export type LessonDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.LessonSelect<ExtArgs> | null;

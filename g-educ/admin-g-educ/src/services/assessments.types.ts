@@ -24,6 +24,7 @@ export interface AssessmentQuestion {
 export interface Assessment {
   id: string;
   chapterId: string;
+  lessonId: string | null;
   classId: string;
   kind: AssessmentKind;
   exerciseFormat: ExerciseFormat;
@@ -62,6 +63,7 @@ export interface CreateAssessmentQuestionDto {
 }
 
 export interface CreateAssessmentDto {
+  lessonId?: string;
   exerciseFormat?: ExerciseFormat;
   title: string;
   instructions?: string;
@@ -72,6 +74,7 @@ export interface CreateAssessmentDto {
 }
 
 export interface UpdateAssessmentDto {
+  lessonId?: string | null;
   exerciseFormat?: ExerciseFormat;
   title?: string;
   instructions?: string;
