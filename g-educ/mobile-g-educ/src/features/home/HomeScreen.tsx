@@ -2,8 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { HomeSkeleton } from './HomeSkeleton';
 
-import { EmptyState, ErrorState, LoadingState } from '../../components/ui/Feedback';
+import { EmptyState, ErrorState } from '../../components/ui/Feedback';
 import { Panel } from '../../components/ui/Panel';
 import { Screen } from '../../components/ui/Screen';
 import { useRemoteData } from '../../hooks/useRemoteData';
@@ -159,7 +160,7 @@ export default function HomeScreen() {
       </Text>
 
       {loading ? (
-        <LoadingState />
+        <HomeSkeleton />
       ) : error ? (
         <ErrorState message={error} onRetry={reload} />
       ) : (

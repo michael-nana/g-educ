@@ -15,6 +15,8 @@ export interface Lesson {
   durationSeconds: number | null;
   publishedAt: string | null;
   createdAt: string;
+  updatedAt: string;
+  createdBy: { role: string; studentProfile: { displayName: string } | null };
   chapter: {
     id: string;
     title: string;

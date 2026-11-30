@@ -116,6 +116,7 @@ export declare class LessonsController {
         position: number;
         classId: string;
         status: import("../../../generated/prisma/enums").ContentStatus;
+        updatedAt: Date;
         title: string;
         version: number;
         publishedAt: Date | null;
@@ -130,6 +131,12 @@ export declare class LessonsController {
             classSubjectId: string;
             status: import("../../../generated/prisma/enums").ContentStatus;
             title: string;
+        };
+        createdBy: {
+            role: import("../../../generated/prisma/enums").Role;
+            studentProfile: {
+                displayName: string;
+            } | null;
         };
     }[]>;
     findOne(user: any, id: string): Promise<{

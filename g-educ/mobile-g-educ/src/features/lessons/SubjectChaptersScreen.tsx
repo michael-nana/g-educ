@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -11,6 +11,8 @@ import type { Lesson } from '../../services/types';
 import { colors } from '../../theme/colors';
 import { useAppDialog } from '../../components/ui/AppDialog';
 import { useAuth } from '../../state/AuthProvider';
+import { offlineCache } from '../../services/offline-cache';
+import { offlineDownloads } from '../../services/offline-downloads';
 
 /* ---------- Utilitaires ---------- */
 function isLessonComplete(lesson: Lesson) {
@@ -44,6 +46,7 @@ function openLesson(lesson: Lesson) {
 export default function ChapterScreen() {
   const { showDialog } = useAppDialog();
   const { user } = useAuth();
+  const [downloading, setDownloading] = useState(false);
   // id = chapitre, subjectId = matière de la classe (classSubjectId), name = nom de la matière
   const { id, subjectId, name } = useLocalSearchParams<{
     id: string;
@@ -69,6 +72,35 @@ export default function ChapterScreen() {
   const done = lessons.filter(isLessonComplete).length;
   const currentId = lessons.find((l) => !isLessonComplete(l))?.id;
 
+  async function downloadChapter() {
+    if (!user || downloading) return;
+    setDownloading(true);
+    let savedFiles = 0;
+    try {
+      for (const lesson of lessons) {
+        const detail = await studentService.lesson(lesson.id);
+        await offlineCache.write("student-" + user.id + "-lesson-" + detail.id, detail);
+        for (const asset of detail.assets ?? []) {
+          if (asset.kind !== "PDF" && asset.kind !== "VIDEO") continue;
+          await offlineDownloads.download({
+            key: asset.id,
+            lessonId: detail.id,
+            title: asset.name ?? detail.title,
+            kind: asset.kind,
+            url: asset.downloadUrl,
+            mimeType: asset.mimeType ?? (asset.kind === "PDF" ? "application/pdf" : "video/mp4"),
+          });
+          savedFiles += 1;
+        }
+      }
+      showDialog("Chapitre téléchargé", lessons.length + " leçon(s) et " + savedFiles + " fichier(s) enregistrés pour une consultation hors ligne.");
+    } catch (downloadError) {
+      showDialog("Téléchargement interrompu", (downloadError instanceof Error ? downloadError.message : "Une erreur est survenue.") + " Les éléments déjà téléchargés restent disponibles hors ligne.");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   return (
     <SafeAreaView style={s.safe}>
       {/* ---------- Barre du haut ---------- */}
@@ -87,9 +119,10 @@ export default function ChapterScreen() {
         </Text>
 
         <Pressable
-          onPress={() => showDialog('Bientôt disponible', 'Le téléchargement des chapitres arrivera prochainement.')}
+          onPress={() => void downloadChapter()}
           accessibilityRole="button"
           accessibilityLabel="Télécharger le chapitre"
+          disabled={downloading}
           style={s.round}
         >
           <Ionicons name="download-outline" size={18} color={colors.ink} />
@@ -209,11 +242,11 @@ export default function ChapterScreen() {
       {!loading && !error && !!chapter && (
         <View style={s.footer}>
           <Pressable
-            onPress={() => showDialog('Bientôt disponible', 'Le téléchargement des chapitres arrivera prochainement.')}
+            onPress={() => void downloadChapter()}
             accessibilityRole="button"
             style={({ pressed }) => [s.download, pressed && s.pressed]}
           >
-            <Text style={s.downloadText}>Télécharger le chapitre</Text>
+            <Text style={s.downloadText}>{downloading ? 'Téléchargement…' : 'Télécharger le chapitre'}</Text>
             <View style={s.downloadPill}>
               <Text style={s.downloadPillText}>Bientôt</Text>
             </View>

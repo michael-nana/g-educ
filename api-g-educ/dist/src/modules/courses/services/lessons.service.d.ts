@@ -136,6 +136,7 @@ export declare class LessonsService {
         position: number;
         classId: string;
         status: ContentStatus;
+        updatedAt: Date;
         title: string;
         version: number;
         publishedAt: Date | null;
@@ -150,6 +151,12 @@ export declare class LessonsService {
             classSubjectId: string;
             status: ContentStatus;
             title: string;
+        };
+        createdBy: {
+            role: import("../../../generated/prisma/enums").Role;
+            studentProfile: {
+                displayName: string;
+            } | null;
         };
     }[]>;
     findOne(user: CurrentUser, lessonId: string): Promise<{

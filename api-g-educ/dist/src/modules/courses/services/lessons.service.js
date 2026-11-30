@@ -568,6 +568,8 @@ let LessonsService = class LessonsService {
                 durationSeconds: true,
                 publishedAt: true,
                 createdAt: true,
+                updatedAt: true,
+                createdBy: { select: { role: true, studentProfile: { select: { displayName: true } } } },
                 chapter: {
                     select: {
                         id: true,

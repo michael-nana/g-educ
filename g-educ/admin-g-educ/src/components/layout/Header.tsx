@@ -6,6 +6,7 @@ import './Header.css';
 
 interface HeaderProps {
   onMenuClick: () => void;
+  menuExpanded: boolean;
 }
 
 const pageTitles: Record<string, string> = {
@@ -23,7 +24,7 @@ const pageTitles: Record<string, string> = {
   '/audit': 'Journal d’audit',
 };
 
-export default function Header({ onMenuClick }: HeaderProps) {
+export default function Header({ onMenuClick, menuExpanded }: HeaderProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
@@ -48,9 +49,10 @@ async function handleLogout() {
           type="button"
           className="mobile-menu-button"
           onClick={onMenuClick}
-          aria-label="Ouvrir le menu"
+          aria-label={menuExpanded ? 'Masquer le menu' : 'Afficher le menu'}
+          aria-expanded={menuExpanded}
         >
-          <Icon name="menu" size={23} />
+          <Icon name={menuExpanded ? 'close' : 'menu'} size={23} />
         </button>
 
         <div className="header-title">

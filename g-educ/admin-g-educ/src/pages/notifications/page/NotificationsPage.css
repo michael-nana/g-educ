@@ -486,3 +486,9 @@
     width: 100%;
   }
 }
+.announcement-history{margin-top:22px;border-top:1px solid var(--c-line);padding-top:16px}
+.announcement-history h3{font-size:14px;margin:0 0 12px}
+.announcement-history-item{padding:12px 0;border-bottom:1px solid var(--c-line);display:grid;gap:6px}
+.announcement-history-item>div{display:flex;justify-content:space-between;gap:12px}
+.announcement-history-item small,.announcement-history-item time{color:var(--c-muted);font-size:12px}
+.announcement-history-item p{margin:0;font-size:13px;white-space:pre-wrap}

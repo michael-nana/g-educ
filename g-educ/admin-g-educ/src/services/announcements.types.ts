@@ -9,3 +9,14 @@ export interface AnnouncementResult {
   created: number;
   pushSent: number;
 }
+
+export interface AnnouncementHistoryItem {
+  id: string;
+  title: string;
+  body: string;
+  classId: string | null;
+  audience: string;
+  created: number;
+  pushSent: number;
+  sentAt: string;
+}

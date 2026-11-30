@@ -173,6 +173,7 @@
 @media (max-width: 768px) {
   .sidebar {
     transform: translateX(-100%);
+    padding-top: 90px;
   }
 
   .sidebar.sidebar-open {

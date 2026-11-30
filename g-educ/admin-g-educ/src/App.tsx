@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BrowserRouter,
   Routes,
@@ -29,9 +29,31 @@ import './App.css';
 
 function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    window.matchMedia('(max-width: 768px)').matches,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 768px)');
+    const updateViewport = () => {
+      setIsMobile(media.matches);
+      if (!media.matches) setSidebarOpen(false);
+    };
+    media.addEventListener('change', updateViewport);
+    return () => media.removeEventListener('change', updateViewport);
+  }, []);
+
+  const toggleSidebar = () => {
+    if (isMobile) {
+      setSidebarOpen((open) => !open);
+      return;
+    }
+    setSidebarCollapsed((collapsed) => !collapsed);
+  };
 
   return (
-    <div className="app-container">
+    <div className={`app-container${sidebarCollapsed && !isMobile ? ' sidebar-collapsed' : ''}`}>
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -39,7 +61,8 @@ function AdminLayout() {
 
       <div className="app-main">
         <Header
-          onMenuClick={() => setSidebarOpen(true)}
+          onMenuClick={toggleSidebar}
+          menuExpanded={isMobile ? sidebarOpen : !sidebarCollapsed}
         />
 
         <main className="app-content">

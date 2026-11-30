@@ -19,6 +19,7 @@ const client_1 = require("../../../generated/prisma/client");
 const jwt_auth_guard_1 = require("../../auth/guards/jwt-auth.guard");
 const roles_guard_1 = require("../../auth/guards/roles.guard");
 const roles_decorator_1 = require("../../auth/decorators/roles.decorator");
+const current_user_decorator_1 = require("../../auth/decorators/current-user.decorator");
 const create_announcement_dto_1 = require("../dto/create-announcement.dto");
 const announcements_service_1 = require("../services/announcements.service");
 let AnnouncementsController = class AnnouncementsController {
@@ -26,17 +27,28 @@ let AnnouncementsController = class AnnouncementsController {
     constructor(announcementsService) {
         this.announcementsService = announcementsService;
     }
-    create(dto) {
-        return this.announcementsService.create(dto);
+    history() {
+        return this.announcementsService.history();
+    }
+    create(dto, user) {
+        return this.announcementsService.create(dto, user);
     }
 };
 exports.AnnouncementsController = AnnouncementsController;
 __decorate([
+    (0, common_1.Get)('history'),
+    (0, swagger_1.ApiOperation)({ summary: 'Consulter les dernières annonces envoyées' }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], AnnouncementsController.prototype, "history", null);
+__decorate([
     (0, common_1.Post)(),
     (0, swagger_1.ApiOperation)({ summary: 'Envoyer une annonce à une classe ou à tous les élèves' }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_announcement_dto_1.CreateAnnouncementDto]),
+    __metadata("design:paramtypes", [create_announcement_dto_1.CreateAnnouncementDto, Object]),
     __metadata("design:returntype", void 0)
 ], AnnouncementsController.prototype, "create", null);
 exports.AnnouncementsController = AnnouncementsController = __decorate([

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 import { Screen } from '../../../components/ui/Screen';
 import { Panel } from '../../../components/ui/Panel';
 import { Button } from '../../../components/ui/Button';
@@ -11,6 +12,7 @@ import { useRemoteData } from '../../../hooks/useRemoteData';
 import { colors } from '../../../theme/colors';
 import { VideoPlayer } from '../../../features/lessons/VideoPlayer';
 import { OfflineDownloadButton } from '../../../features/lessons/OfflineDownloadButton';
+import { LessonMomentum, FocusTimer } from '../../../features/lessons/LessonMomentum';
 import { useAppDialog } from '../../../components/ui/AppDialog';
 import { useAuth } from '../../../state/AuthProvider';
 import { offlineSync } from '../../../services/offline-sync';
@@ -60,6 +62,7 @@ export default function LessonDetail() {
     try {
       const result = await offlineSync.enqueueLessonProgress(user.id, id, 100);
       setData((current) => current ? { ...current, myProgress: { ...current.myProgress, progressPercent: 100, completedAt: current.myProgress?.completedAt ?? null } } : current);
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       const response = result.lastSync?.response;
       const streak = response?.streak?.currentStreak ?? response?.activity?.currentStreak ?? 0;
       if (response?.newlyCompleted && response.activity?.streakUpdated && streak > 0) {
@@ -105,9 +108,11 @@ export default function LessonDetail() {
   const videoAsset = data?.assets?.find((asset) => asset.kind === 'VIDEO');
   const videoSource = data?.videoUrl ?? videoAsset?.downloadUrl;
   const videoDownloadUrl = videoAsset?.downloadUrl ?? (data?.videoUrl && /\.mp4(?:$|[?#])/i.test(data.videoUrl) ? data.videoUrl : null);
+  const momentumPercent = data?.type === 'VIDEO' ? videoProgress : data?.myProgress?.progressPercent ?? 0;
   return <Screen back title={data?.title ?? 'Leçon'} subtitle={data?.chapter?.title ?? 'Lecture'}>
     {loading ? <LoadingState /> : error ? <ErrorState message={error} onRetry={reload} /> : <>
       <View style={styles.meta}><Text style={styles.badge}>{data?.type === 'PDF' ? 'DOCUMENT PDF' : data?.type === 'VIDEO' ? 'VIDÉO' : 'COURS'}</Text><Text style={styles.reading}>{data?.durationSeconds ? `${Math.max(1, Math.round(data.durationSeconds / 60))} min` : 'À ton rythme'}</Text></View>
+      {data?.type !== 'VIDEO' && <FocusTimer />}
       {data?.type === 'VIDEO' && videoSource && <VideoPlayer url={videoSource} onProgress={(currentTime, duration) => void recordVideoProgress(currentTime, duration)} />}
       {data?.type === 'VIDEO' && videoDownloadUrl && <OfflineDownloadButton downloadKey={`video-${data.id}`} lessonId={data.id} title={data.title} kind="VIDEO" url={videoDownloadUrl} mimeType={videoAsset?.mimeType ?? 'video/mp4'} />}
       {data?.type === 'VIDEO' && !videoDownloadUrl && <Text style={styles.pdfNote}>Les vidéos YouTube/Vimeo ne peuvent pas être enregistrées hors ligne. Seules les vidéos MP4 peuvent être téléchargées.</Text>}
@@ -135,7 +140,7 @@ export default function LessonDetail() {
       </View>}
       {!!data?.contentMarkdown && <Panel style={styles.content}><Markdown content={data.contentMarkdown} /></Panel>}
       {!data?.contentMarkdown && !data?.assets?.length && data?.type !== 'VIDEO' && <Panel><Markdown content="" /></Panel>}
-      {(data?.myProgress?.progressPercent || (data?.type === 'VIDEO' && videoProgress > 0)) ? <Panel style={styles.progressPanel}><Text style={styles.progressLabel}>TA PROGRESSION</Text><View style={styles.track}><View style={[styles.fill, { width: `${Math.min(data?.type === 'VIDEO' ? videoProgress : data?.myProgress?.progressPercent ?? 0, 100)}%` }]} /></View><Text style={styles.progressValue}>{data?.type === 'VIDEO' ? videoProgress : data?.myProgress?.progressPercent}% consulté</Text></Panel> : null}
+      <LessonMomentum percent={momentumPercent} />
       <Button variant="light" onPress={toggleFavorite} style={{ marginBottom: 10 }}>{favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}</Button>
       {(data?.type === 'TEXTE' || data?.type === 'PDF') && <Button onPress={completeLesson} loading={busy} disabled={completed}>{completed ? 'Cours terminé ✓' : 'Marquer le cours comme terminé'}</Button>}
       {data?.type === 'VIDEO' && <Button onPress={completeLesson} loading={busy} disabled={completed || !videoSource}>{completed ? 'Vidéo terminée ✓' : 'Marquer la vidéo comme terminée'}</Button>}

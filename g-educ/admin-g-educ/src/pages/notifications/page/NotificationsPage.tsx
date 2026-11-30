@@ -6,6 +6,7 @@ import { announcementsService } from '../../../services/announcements.service';
 import { classesService } from '../../../services/classes.service';
 import type { SchoolClass } from '../../../services/classes.types';
 import type {
+  AnnouncementHistoryItem,
   AnnouncementResult,
   CreateAnnouncementDto,
 } from '../../../services/announcements.types';
@@ -132,9 +133,11 @@ export default function NotificationsPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [lastBroadcast, setLastBroadcast] = useState<LastBroadcast | null>(null);
+  const [announcementHistory, setAnnouncementHistory] = useState<AnnouncementHistoryItem[]>([]);
 
   useEffect(() => {
     let active = true;
+    void announcementsService.history().then((items) => { if (active) setAnnouncementHistory(items); }).catch(() => undefined);
     void classesService
       .findAll()
       .then((classList) => {
@@ -213,6 +216,7 @@ export default function NotificationsPage() {
     setError('');
     try {
       const result = await announcementsService.create(payload);
+      void announcementsService.history().then(setAnnouncementHistory).catch(() => undefined);
       setLastBroadcast({
         result,
         audienceLabel:
@@ -448,15 +452,23 @@ export default function NotificationsPage() {
               </>
             ) : (
               <p className="last-broadcast-empty">
-                Aucune annonce envoyée pendant cette session. Le résultat de ta
-                prochaine diffusion s’affichera ici.
+                La dernière diffusion apparaît dans l’historique ci-dessous.
               </p>
             )}
 
-            <p className="last-broadcast-note">
-              Chiffres renvoyés par le serveur à l’envoi. L’historique des
-              annonces n’est pas encore géré côté administration.
-            </p>
+            <div className="announcement-history">
+              <h3>Historique des diffusions</h3>
+              {announcementHistory.length === 0 ? (
+                <p className="last-broadcast-note">Aucune diffusion enregistrée pour le moment.</p>
+              ) : announcementHistory.map((item) => (
+                <article className="announcement-history-item" key={item.id}>
+                  <div><strong>{item.title}</strong><small>{item.audience === 'CLASSE' ? 'Classe ciblée' : 'Tous les élèves'}</small></div>
+                  <time dateTime={item.sentAt}>{new Date(item.sentAt).toLocaleString('fr-FR')}</time>
+                  <p>{item.body}</p>
+                  <small>{formatNumber(item.created)} notifications · {formatNumber(item.pushSent)} push</small>
+                </article>
+              ))}
+            </div>
           </section>
         </aside>
       </div>

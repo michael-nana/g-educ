@@ -82,6 +82,7 @@ export default function CoursesPage() {
   const [typeFilter, setTypeFilter] = useState<'TOUS' | LessonType>('TOUS');
   const [form, setForm] = useState<LessonForm>(emptyForm);
   const [formOpen, setFormOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [selectedLesson, setSelectedLesson] = useState<LessonDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadingDetails, setLoadingDetails] = useState(false);
@@ -368,7 +369,7 @@ export default function CoursesPage() {
           </p>
         </div>
         <div className="courses-header-actions">
-          <button type="button" className="courses-text-button" disabled title="Bientôt">
+          <button type="button" className="courses-text-button" onClick={() => setPreviewOpen(true)}>
             Aperçu élève
           </button>
           <button type="submit" form="lesson-form"
@@ -695,7 +696,9 @@ export default function CoursesPage() {
                       <td><strong>{chapter?.classSubject.class.code ?? '—'}</strong></td>
                       <td className="muted">{chapter ? `${chapter.classSubject.subject.name} · ${chapter.title}` : 'Chapitre indisponible'}</td>
                       <td><span className={`pill pill-${lesson.status.toLowerCase()}`}>{statusLabels[lesson.status]}</span></td>
-                      <td className="muted">—</td><td className="muted">—</td><td className="muted">—</td>
+                      <td className="muted">v{lesson.version}</td>
+                      <td className="muted">{lesson.createdBy?.studentProfile?.displayName ?? (lesson.createdBy?.role === 'ENSEIGNANT' ? 'Équipe pédagogique' : 'Administration')}</td>
+                      <td className="muted">{new Date(lesson.updatedAt).toLocaleDateString('fr-FR')}</td>
                       <td>
                         <div className="row-actions">
                           <button type="button" className="courses-text-button"
@@ -729,6 +732,18 @@ export default function CoursesPage() {
   return (
     <>
       {formOpen ? editor : list}
+      {previewOpen && (
+        <div role="presentation" className="courses-preview-backdrop" onClick={() => setPreviewOpen(false)}>
+          <section role="dialog" aria-modal="true" aria-labelledby="courses-preview-title" className="courses-preview-dialog" onClick={(event) => event.stopPropagation()}>
+            <header><div><small>Aperçu élève</small><h2 id="courses-preview-title">{form.title.trim() || 'Leçon sans titre'}</h2></div><button type="button" onClick={() => setPreviewOpen(false)} aria-label="Fermer l’aperçu">×</button></header>
+            <p className="courses-preview-meta">{currentChapter ? getChapterLabel(currentChapter) : 'Chapitre non sélectionné'} · {typeLabels[form.type]}</p>
+            {form.type === 'TEXTE' && <pre className="courses-preview-body">{form.contentMarkdown || 'Le contenu de la leçon apparaîtra ici.'}</pre>}
+            {form.type === 'PDF' && <p>Un PDF {selectedPdf ? '(' + selectedPdf.name + ') ' : ''}sera présenté à l’élève.</p>}
+            {form.type === 'VIDEO' && (form.videoUrl ? <video controls src={form.videoUrl} /> : <p>Ajoute une vidéo pour la voir dans l’aperçu.</p>)}
+            <button type="button" className="courses-button courses-button-secondary" onClick={() => setPreviewOpen(false)}>Fermer</button>
+          </section>
+        </div>
+      )}
       {lessonAction && (
         <ConfirmationModal
           title={
