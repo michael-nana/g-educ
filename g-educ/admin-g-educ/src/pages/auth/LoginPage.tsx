@@ -7,21 +7,10 @@ import type { ApiErrorResponse } from '../../services/auth.types'
 
 import './LoginPage.css'
 
-const COUNTRY_CODE = '+226'
 const ROLES = ['Administrateur', 'Enseignant', 'Modérateur']
 
-/** Garde uniquement les chiffres (8 max) et formate : 76 45 22 10 */
-function formatLocalPhone(value: string) {
-  const digits = value.replace(/\D/g, '').slice(0, 8)
-  return digits.replace(/(\d{2})(?=\d)/g, '$1 ')
-}
-
-function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
-    </svg>
-  )
+function EmailIcon() {
+  return <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
 }
 
 function LockIcon() {
@@ -47,7 +36,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const { login, isAuthenticated } = useAuth()
 
-  const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [remember, setRemember] = useState(true)
@@ -58,7 +47,6 @@ export default function LoginPage() {
     return <Navigate to="/dashboard" replace />
   }
 
-  const localDigits = phone.replace(/\D/g, '')
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -67,8 +55,7 @@ export default function LoginPage() {
     setLoading(true)
 
     try {
-      // Envoie le numéro complet : +22676452210
-      await login(`${COUNTRY_CODE}${localDigits}`, password)
+      await login(email.trim().toLowerCase(), password)
       navigate('/dashboard', { replace: true })
     } catch (err) {
       console.error('[LOGIN PAGE] Erreur de connexion :', err)
@@ -124,23 +111,10 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit}>
             <div className="login-field">
-              <label htmlFor="phone">Numéro de téléphone</label>
-
+              <label htmlFor="email">Adresse email</label>
               <div className="login-input">
-                <span className="login-input-icon"><PhoneIcon /></span>
-                <span className="login-prefix">{COUNTRY_CODE}</span>
-                <input
-                  id="phone"
-                  type="tel"
-                  inputMode="numeric"
-                  placeholder="76 45 22 10"
-                  value={phone}
-                  onChange={(event) =>
-                    setPhone(formatLocalPhone(event.target.value))
-                  }
-                  autoComplete="username"
-                  required
-                />
+                <span className="login-input-icon"><EmailIcon /></span>
+                <input id="email" type="email" inputMode="email" placeholder="nom@exemple.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" autoCapitalize="none" required />
               </div>
             </div>
 
@@ -199,7 +173,7 @@ export default function LoginPage() {
             <button
               type="submit"
               className="login-submit"
-              disabled={loading || localDigits.length < 8 || !password}
+              disabled={loading || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !password}
             >
               {loading ? 'Connexion en cours...' : 'Se connecter'}
             </button>

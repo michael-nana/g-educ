@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { Screen } from '../../components/ui/Screen';
@@ -8,6 +8,8 @@ import { EmptyState, ErrorState, LoadingState } from '../../components/ui/Feedba
 import { useRemoteData } from '../../hooks/useRemoteData';
 import { studentService } from '../../services/student.service';
 import { colors, radius } from '../../theme/colors';
+
+const MASCOT = require('../../../assets/quiz.webp');
 
 type KindFilter = 'TOUS' | 'EXERCICE' | 'QUIZ';
 
@@ -69,6 +71,8 @@ export default function AssessmentsScreen() {
     <Screen title="Challenge" subtitle="Choisis un exercice ou un quiz et relève le défi.">
       {/* ---------- Bandeau ---------- */}
       <View style={styles.hero}>
+        <Image source={MASCOT} style={styles.mascot} resizeMode="contain" />
+
         <View style={styles.heroTop}>
           <View style={styles.heroPill}>
             <Text style={styles.heroGlyph}>✳</Text>
@@ -76,7 +80,7 @@ export default function AssessmentsScreen() {
           </View>
         </View>
 
-        <View>
+        <View style={styles.heroCopy}>
           <Text style={styles.heroTitle}>Chaque réponse{'\n'}te fait progresser.</Text>
           <Text style={styles.heroSub}>Prends le temps de montrer ce que tu as appris.</Text>
         </View>
@@ -256,11 +260,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.ink,
     borderRadius: 26,
     padding: 20,
-    minHeight: 230,
+    minHeight: 260,
     justifyContent: 'space-between',
     gap: 16,
     overflow: 'hidden',
     marginBottom: 24,
+  },
+  mascot: {
+    position: 'absolute',
+    top: 4,
+    right: -14,
+    width: 150,
+    height: 150,
   },
   heroTop: { flexDirection: 'row', alignItems: 'center' },
   heroPill: {
@@ -274,6 +285,7 @@ const styles = StyleSheet.create({
   },
   heroGlyph: { color: colors.accent, fontSize: 15 },
   heroPillText: { color: '#fff', fontSize: 12, fontWeight: '700' },
+  heroCopy: { paddingRight: 20 },
   heroTitle: { color: '#fff', fontSize: 27, lineHeight: 31, letterSpacing: -0.8, fontWeight: '800' },
   heroSub: { color: '#B8B8B8', fontSize: 12.5, lineHeight: 18, marginTop: 8 },
   heroStats: {

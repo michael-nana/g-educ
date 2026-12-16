@@ -5,13 +5,13 @@ import {
   IsOptional,
   MinLength,
   MaxLength,
-  IsPhoneNumber,
+  IsEmail,
 } from 'class-validator';
 
 export class RegisterDto {
-  @ApiProperty({ example: '+22670123456' })
-  @IsPhoneNumber()
-  phone!: string;
+  @ApiProperty({ example: 'eleve@example.com' })
+  @IsEmail()
+  email!: string;
 
   @ApiProperty({ example: 'MotDePasse123' })
   @IsString()

@@ -17,7 +17,8 @@ export declare class AuditService {
         data: {
             id: string;
             user: {
-                phone: string;
+                phone: string | null;
+                email: string | null;
                 studentProfile: {
                     displayName: string;
                 } | null;

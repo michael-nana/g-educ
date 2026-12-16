@@ -1,3 +1,3 @@
 export declare class RequestRegistrationOtpDto {
-    phone: string;
+    email: string;
 }

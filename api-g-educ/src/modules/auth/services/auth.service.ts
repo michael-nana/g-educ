@@ -20,7 +20,7 @@ import type { LoginDto } from '../dto/login.dto';
 import type { ChangePasswordDto } from '../dto/change-password.dto';
 
 interface RegistrationVerificationPayload {
-  phone: string;
+  email: string;
   purpose: OtpPurpose;
 }
 
@@ -34,32 +34,30 @@ export class AuthService {
     private readonly refreshTokenService: RefreshTokenService,
   ) {}
 
-  async requestRegistrationOtp(phone: string) {
+  async requestRegistrationOtp(email: string) {
     await this.otpService.requestCode(
-      phone,
+      email,
       OtpPurpose.INSCRIPTION,
     );
 
     return {
-      message: 'Si le numéro est disponible, un code de vérification a été envoyé.',
+      message: 'If this email address is available, a verification code was sent by email.',
     };
   }
 
-  async verifyRegistrationOtp(phone: string, code: string) {
+  async verifyRegistrationOtp(email: string, code: string) {
     const verificationToken = await this.otpService.verifyCode(
-      phone,
+      email,
       code,
       OtpPurpose.INSCRIPTION,
     );
 
     if (!verificationToken) {
-      throw new BadRequestException(
-        'Impossible de vérifier le numéro',
-      );
+      throw new BadRequestException('Unable to verify email address.');
     }
 
     return {
-      message: 'Numéro vérifié avec succès',
+      message: 'Email address verified successfully.',
       verificationToken,
     };
   }
@@ -84,22 +82,22 @@ export class AuthService {
     }
 
     if (
-      verification.phone !== dto.phone ||
+      verification.email !== dto.email.trim().toLowerCase() ||
       verification.purpose !== OtpPurpose.INSCRIPTION
     ) {
       throw new UnauthorizedException(
-        'Le numéro de téléphone n’a pas été vérifié',
+        'Email verification is required.',
       );
     }
 
     const existingUser = await this.prisma.user.findUnique({
-      where: { phone: dto.phone },
+      where: { email: dto.email.trim().toLowerCase() },
       select: { id: true },
     });
 
     if (existingUser) {
       throw new ConflictException(
-        'Un compte existe déjà avec ce numéro',
+        'An account already uses this email address.',
       );
     }
 
@@ -135,14 +133,14 @@ export class AuthService {
       const user = await this.prisma.$transaction(async (tx) => {
         const createdUser = await tx.user.create({
           data: {
-            phone: dto.phone,
+            email: dto.email.trim().toLowerCase(),
             passwordHash,
             role: 'ELEVE',
-            phoneVerifiedAt: new Date(),
+            emailVerifiedAt: new Date(),
           },
           select: {
             id: true,
-            phone: true,
+            email: true,
             role: true,
             status: true,
           },
@@ -193,7 +191,7 @@ export class AuthService {
 
       if (prismaError.code === 'P2002') {
         throw new ConflictException(
-          'Ce numéro ou ce nom d’affichage est déjà utilisé',
+        'An account already uses this email address.',
         );
       }
 
@@ -203,16 +201,16 @@ export class AuthService {
 
   async login(dto: LoginDto) {
     const user = await this.prisma.user.findUnique({
-      where: { phone: dto.phone },
+      where: { email: dto.email.trim().toLowerCase() },
       select: {
         id: true,
-        phone: true,
+        email: true,
         passwordHash: true,
         role: true,
         status: true,
         canPublish: true,
         mustChangePassword: true,
-        phoneVerifiedAt: true,
+        emailVerifiedAt: true,
         failedLoginCount: true,
         lockedUntil: true,
         anonymizedAt: true,
@@ -243,9 +241,9 @@ export class AuthService {
       );
     }
 
-    if (!user.phoneVerifiedAt) {
+    if (user.role === 'ELEVE' && !user.emailVerifiedAt) {
       throw new UnauthorizedException(
-        'Le numéro de téléphone n’a pas été vérifié',
+        'Email verification is required.',
       );
     }
 
@@ -302,7 +300,7 @@ export class AuthService {
       message: 'Connexion réussie',
       user: {
         id: user.id,
-        phone: user.phone,
+        email: user.email,
         role: user.role,
         status: user.status,
         canPublish: user.canPublish,
@@ -334,31 +332,26 @@ async logout(refreshToken: string, deviceToken?: string) {
   };
 }
 
-  async forgotPassword(phone: string) {
-    await this.otpService.requestCode(
-      phone,
-      OtpPurpose.REINITIALISATION,
-    );
-
+  async forgotPassword(email: string) {
+    await this.otpService.requestCode(email, OtpPurpose.REINITIALISATION);
     return {
-      message:
-        'Si ce numéro correspond à un compte, un code de réinitialisation a été envoyé.',
+      message: 'If this email matches an account, a password reset code was sent by email.',
     };
   }
 
   async resetPassword(
-    phone: string,
+    email: string,
     code: string,
     newPassword: string,
   ) {
     await this.otpService.verifyCode(
-      phone,
+      email,
       code,
       OtpPurpose.REINITIALISATION,
     );
 
     const user = await this.prisma.user.findUnique({
-      where: { phone },
+      where: { email: email.trim().toLowerCase() },
       select: { id: true },
     });
 

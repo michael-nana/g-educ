@@ -14,12 +14,12 @@ export declare class UsersService {
     getMe(user: AuthenticatedUser): Promise<{
         id: string;
         createdAt: Date;
-        phone: string;
+        email: string | null;
+        emailVerifiedAt: Date | null;
         role: Role;
         status: UserStatus;
         canPublish: boolean;
         mustChangePassword: boolean;
-        phoneVerifiedAt: Date | null;
         lastLoginAt: Date | null;
         studentProfile: {
             id: string;
@@ -47,7 +47,8 @@ export declare class UsersService {
         data: {
             id: string;
             createdAt: Date;
-            phone: string;
+            phone: string | null;
+            email: string | null;
             role: Role;
             status: UserStatus;
             canPublish: boolean;
@@ -69,7 +70,9 @@ export declare class UsersService {
     findOne(id: string): Promise<{
         id: string;
         createdAt: Date;
-        phone: string;
+        phone: string | null;
+        email: string | null;
+        emailVerifiedAt: Date | null;
         role: Role;
         status: UserStatus;
         canPublish: boolean;
@@ -91,7 +94,7 @@ export declare class UsersService {
     }>;
     updateUser(admin: AuthenticatedUser, id: string, dto: UpdateUserDto): Promise<{
         id: string;
-        phone: string;
+        phone: string | null;
         role: Role;
         status: UserStatus;
         canPublish: boolean;

@@ -29,12 +29,12 @@ const account = await this.prisma.user.findFirst({
   },
       select: {
         id: true,
-        phone: true,
+        email: true,
         role: true,
         status: true,
         canPublish: true,
         mustChangePassword: true,
-        phoneVerifiedAt: true,
+        emailVerifiedAt: true,
         lastLoginAt: true,
         createdAt: true,
         studentProfile: {
@@ -132,6 +132,7 @@ const account = await this.prisma.user.findFirst({
       ...(dto.status && { status: dto.status }),
       ...(dto.search && {
         OR: [
+          { email: { contains: dto.search, mode: 'insensitive' as const } },
           { phone: { contains: dto.search } },
           {
             studentProfile: {
@@ -153,6 +154,7 @@ const account = await this.prisma.user.findFirst({
         select: {
           id: true,
           phone: true,
+          email: true,
           role: true,
           status: true,
           canPublish: true,
@@ -188,6 +190,8 @@ const account = await this.prisma.user.findFirst({
       select: {
         id: true,
         phone: true,
+        email: true,
+        emailVerifiedAt: true,
         role: true,
         status: true,
         canPublish: true,

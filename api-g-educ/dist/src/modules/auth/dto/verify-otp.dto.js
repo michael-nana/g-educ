@@ -13,23 +13,18 @@ exports.VerifyOtpDto = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class VerifyOtpDto {
-    phone;
+    email;
     code;
 }
 exports.VerifyOtpDto = VerifyOtpDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: '+22670123456' }),
-    (0, class_validator_1.IsPhoneNumber)(),
+    (0, swagger_1.ApiProperty)({ example: 'eleve@example.com' }),
+    (0, class_validator_1.IsEmail)(),
     __metadata("design:type", String)
-], VerifyOtpDto.prototype, "phone", void 0);
+], VerifyOtpDto.prototype, "email", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
-        example: '123456',
-        description: 'Code OTP à six chiffres',
-    }),
-    (0, class_validator_1.Matches)(/^\d{6}$/, {
-        message: 'Le code OTP doit contenir exactement 6 chiffres',
-    }),
+    (0, swagger_1.ApiProperty)({ example: '123456', description: 'Code OTP ? six chiffres' }),
+    (0, class_validator_1.Matches)(/^\d{6}$/, { message: 'Le code OTP doit contenir exactement 6 chiffres' }),
     __metadata("design:type", String)
 ], VerifyOtpDto.prototype, "code", void 0);
 //# sourceMappingURL=verify-otp.dto.js.map

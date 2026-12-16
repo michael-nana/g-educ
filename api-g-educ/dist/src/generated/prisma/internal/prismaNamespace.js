@@ -147,6 +147,8 @@ exports.TeacherAssignmentScalarFieldEnum = {
 exports.UserScalarFieldEnum = {
     id: 'id',
     phone: 'phone',
+    email: 'email',
+    emailVerifiedAt: 'emailVerifiedAt',
     passwordHash: 'passwordHash',
     role: 'role',
     status: 'status',
@@ -191,7 +193,7 @@ exports.ClassChangeRequestScalarFieldEnum = {
 };
 exports.OtpCodeScalarFieldEnum = {
     id: 'id',
-    phone: 'phone',
+    email: 'email',
     purpose: 'purpose',
     codeHash: 'codeHash',
     expiresAt: 'expiresAt',

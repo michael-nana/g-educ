@@ -17,14 +17,14 @@ Ce document inventorie les routes déclarées dans les contrôleurs du backend a
 | Page / action | Méthode et endpoint | Accès |
 |---|---|---|
 | Choisir une classe pour l’inscription | `GET /classes` | Public |
-| Demander un code OTP d’inscription | `POST /auth/registration/otp` | Public |
-| Vérifier le code d’inscription | `POST /auth/registration/verify` | Public |
+| Request registration OTP by email (`{ email }`) | `POST /auth/registration/otp` | Public |
+| Verify registration OTP (`{ email, code }`) | `POST /auth/registration/verify` | Public |
 | Créer le compte élève | `POST /auth/register` | Public |
 | Se connecter | `POST /auth/login` | Public |
 | Renouveler les jetons de session | `POST /auth/refresh` | Public |
 | Se déconnecter | `POST /auth/logout` | Public |
-| Demander un code de réinitialisation | `POST /auth/forgot-password` | Public |
-| Réinitialiser le mot de passe | `POST /auth/reset-password` | Public |
+| Request password reset code by email (`{ email }`) | `POST /auth/forgot-password` | Public |
+| Reset password (`{ email, code, newPassword }`) | `POST /auth/reset-password` | Public |
 | Changer le mot de passe connecté | `PATCH /auth/change-password` | Authentifié |
 
 ### Accueil, profil et matières

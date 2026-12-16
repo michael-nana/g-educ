@@ -68,12 +68,13 @@ let StaffService = class StaffService {
         if (dto.role === client_1.Role.ENSEIGNANT && !dto.classSubjectIds?.length) {
             throw new common_1.BadRequestException('Un enseignant doit avoir au moins une matière affectée.');
         }
-        const existing = await this.prisma.user.findUnique({
-            where: { phone: dto.phone },
+        const normalizedEmail = dto.email.trim().toLowerCase();
+        const emailAccount = await this.prisma.user.findUnique({
+            where: { email: normalizedEmail },
             select: { id: true },
         });
-        if (existing) {
-            throw new common_1.BadRequestException('Un compte utilise déjà ce numéro de téléphone.');
+        if (emailAccount) {
+            throw new common_1.BadRequestException('Cette adresse email est d?j? utilis?e.');
         }
         const classSubjectIds = dto.classSubjectIds ?? [];
         if (classSubjectIds.length) {
@@ -90,7 +91,8 @@ let StaffService = class StaffService {
         const account = await this.prisma.$transaction(async (tx) => {
             const created = await tx.user.create({
                 data: {
-                    phone: dto.phone,
+                    phone: null,
+                    email: normalizedEmail,
                     passwordHash,
                     role: dto.role,
                     status: 'ACTIF',
@@ -102,6 +104,7 @@ let StaffService = class StaffService {
                 select: {
                     id: true,
                     phone: true,
+                    email: true,
                     role: true,
                     status: true,
                     canPublish: true,
@@ -122,7 +125,7 @@ let StaffService = class StaffService {
                 entityType: 'User',
                 entityId: created.id,
                 after: {
-                    phone: created.phone,
+                    email: created.email,
                     role: created.role,
                     canPublish: created.canPublish,
                     classSubjectIds,

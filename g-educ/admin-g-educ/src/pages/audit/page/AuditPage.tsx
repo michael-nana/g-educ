@@ -123,7 +123,7 @@ function getActorName(log: AuditLog): string {
   if (!log.user) return 'Action système';
   return (
     log.user.studentProfile?.displayName ||
-    log.user.phone ||
+    log.user.email ||
     (log.role ? `Compte ${log.role.toLowerCase()}` : 'Utilisateur')
   );
 }

@@ -33,10 +33,10 @@ let AuthController = class AuthController {
         this.authService = authService;
     }
     requestRegistrationOtp(dto) {
-        return this.authService.requestRegistrationOtp(dto.phone);
+        return this.authService.requestRegistrationOtp(dto.email);
     }
     verifyRegistrationOtp(dto) {
-        return this.authService.verifyRegistrationOtp(dto.phone, dto.code);
+        return this.authService.verifyRegistrationOtp(dto.email, dto.code);
     }
     register(dto) {
         return this.authService.register(dto);
@@ -51,10 +51,10 @@ let AuthController = class AuthController {
         return this.authService.logout(dto.refreshToken, dto.deviceToken);
     }
     forgotPassword(dto) {
-        return this.authService.forgotPassword(dto.phone);
+        return this.authService.forgotPassword(dto.email);
     }
     resetPassword(dto) {
-        return this.authService.resetPassword(dto.phone, dto.code, dto.newPassword);
+        return this.authService.resetPassword(dto.email, dto.code, dto.newPassword);
     }
     changePassword(user, dto) {
         return this.authService.changePassword(user.id, dto);

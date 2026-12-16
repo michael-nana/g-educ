@@ -2,6 +2,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -20,6 +21,8 @@ import { colors } from '../../theme/colors';
 import { createClientId } from '../../utils/ids';
 import { useAppDialog } from '../../components/ui/AppDialog';
 import { LoadingState } from '../../components/ui/Feedback';
+
+const MASCOT = require('../../../assets/planning.webp');
 
 /* ---------- Dates (heure locale) ---------- */
 const STRIP_DAYS = 21; // 3 semaines à partir du lundi de la semaine en cours
@@ -362,6 +365,13 @@ export default function PlanningScreen() {
               </View>
             ) : (
               <View style={s.empty}>
+                <Image
+                  source={MASCOT}
+                  style={s.emptyMascot}
+                  resizeMode="contain"
+                  accessibilityIgnoresInvertColors
+                  accessible={false}
+                />
                 <Text style={s.emptyTitle}>Rien de prévu ce jour-là</Text>
                 <Text style={s.emptyBody}>Planifie une séance pour organiser tes révisions.</Text>
                 <Pressable onPress={openForm} accessibilityRole="button" style={s.emptyButton}>
@@ -524,25 +534,35 @@ const s = StyleSheet.create({
   cardSub: { fontSize: 11, color: colors.textSecondary, marginTop: 4 },
   cardSubHot: { color: '#B9B9B9' },
 
+  /* État vide + mascotte */
   empty: {
     marginTop: 26,
     alignItems: 'center',
-    padding: 24,
-    borderRadius: 18,
+    paddingHorizontal: 24,
+    paddingTop: 20,
+    paddingBottom: 28,
+    borderRadius: 28,
     borderWidth: 1.5,
     borderStyle: 'dashed',
     borderColor: '#E0E0DB',
   },
-  emptyTitle: { fontSize: 14, fontWeight: '700', color: colors.ink },
-  emptyBody: { fontSize: 12, color: colors.textSecondary, marginTop: 6, textAlign: 'center' },
+  emptyMascot: { width: 260, height: 240, marginBottom: 8 },
+  emptyTitle: { fontSize: 20, fontWeight: '700', letterSpacing: -0.4, color: colors.ink },
+  emptyBody: {
+    fontSize: 14,
+    color: colors.textSecondary,
+    marginTop: 8,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
   emptyButton: {
-    marginTop: 16,
-    paddingVertical: 11,
-    paddingHorizontal: 20,
+    marginTop: 20,
+    paddingVertical: 14,
+    paddingHorizontal: 28,
     borderRadius: 999,
     backgroundColor: colors.ink,
   },
-  emptyButtonText: { color: '#fff', fontSize: 12, fontWeight: '700' },
+  emptyButtonText: { color: '#fff', fontSize: 14, fontWeight: '700' },
 
   errorBox: { alignItems: 'center', gap: 14, marginTop: 40 },
   errorText: { fontSize: 13, color: colors.textSecondary, textAlign: 'center' },

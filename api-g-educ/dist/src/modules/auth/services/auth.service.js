@@ -65,19 +65,19 @@ let AuthService = class AuthService {
         this.otpService = otpService;
         this.refreshTokenService = refreshTokenService;
     }
-    async requestRegistrationOtp(phone) {
-        await this.otpService.requestCode(phone, client_1.OtpPurpose.INSCRIPTION);
+    async requestRegistrationOtp(email) {
+        await this.otpService.requestCode(email, client_1.OtpPurpose.INSCRIPTION);
         return {
-            message: 'Si le numéro est disponible, un code de vérification a été envoyé.',
+            message: 'If this email address is available, a verification code was sent by email.',
         };
     }
-    async verifyRegistrationOtp(phone, code) {
-        const verificationToken = await this.otpService.verifyCode(phone, code, client_1.OtpPurpose.INSCRIPTION);
+    async verifyRegistrationOtp(email, code) {
+        const verificationToken = await this.otpService.verifyCode(email, code, client_1.OtpPurpose.INSCRIPTION);
         if (!verificationToken) {
-            throw new common_1.BadRequestException('Impossible de vérifier le numéro');
+            throw new common_1.BadRequestException('Unable to verify email address.');
         }
         return {
-            message: 'Numéro vérifié avec succès',
+            message: 'Email address verified successfully.',
             verificationToken,
         };
     }
@@ -92,16 +92,16 @@ let AuthService = class AuthService {
         catch {
             throw new common_1.UnauthorizedException('Jeton de vérification invalide ou expiré');
         }
-        if (verification.phone !== dto.phone ||
+        if (verification.email !== dto.email.trim().toLowerCase() ||
             verification.purpose !== client_1.OtpPurpose.INSCRIPTION) {
-            throw new common_1.UnauthorizedException('Le numéro de téléphone n’a pas été vérifié');
+            throw new common_1.UnauthorizedException('Email verification is required.');
         }
         const existingUser = await this.prisma.user.findUnique({
-            where: { phone: dto.phone },
+            where: { email: dto.email.trim().toLowerCase() },
             select: { id: true },
         });
         if (existingUser) {
-            throw new common_1.ConflictException('Un compte existe déjà avec ce numéro');
+            throw new common_1.ConflictException('An account already uses this email address.');
         }
         const currentAcademicYear = await this.prisma.academicYear.findFirst({
             where: { isCurrent: true },
@@ -122,14 +122,14 @@ let AuthService = class AuthService {
             const user = await this.prisma.$transaction(async (tx) => {
                 const createdUser = await tx.user.create({
                     data: {
-                        phone: dto.phone,
+                        email: dto.email.trim().toLowerCase(),
                         passwordHash,
                         role: 'ELEVE',
-                        phoneVerifiedAt: new Date(),
+                        emailVerifiedAt: new Date(),
                     },
                     select: {
                         id: true,
-                        phone: true,
+                        email: true,
                         role: true,
                         status: true,
                     },
@@ -174,23 +174,23 @@ let AuthService = class AuthService {
         catch (error) {
             const prismaError = error;
             if (prismaError.code === 'P2002') {
-                throw new common_1.ConflictException('Ce numéro ou ce nom d’affichage est déjà utilisé');
+                throw new common_1.ConflictException('An account already uses this email address.');
             }
             throw error;
         }
     }
     async login(dto) {
         const user = await this.prisma.user.findUnique({
-            where: { phone: dto.phone },
+            where: { email: dto.email.trim().toLowerCase() },
             select: {
                 id: true,
-                phone: true,
+                email: true,
                 passwordHash: true,
                 role: true,
                 status: true,
                 canPublish: true,
                 mustChangePassword: true,
-                phoneVerifiedAt: true,
+                emailVerifiedAt: true,
                 failedLoginCount: true,
                 lockedUntil: true,
                 anonymizedAt: true,
@@ -211,8 +211,8 @@ let AuthService = class AuthService {
         if (user.lockedUntil && user.lockedUntil > new Date()) {
             throw new common_1.UnauthorizedException('Compte temporairement verrouillé. Réessayez plus tard.');
         }
-        if (!user.phoneVerifiedAt) {
-            throw new common_1.UnauthorizedException('Le numéro de téléphone n’a pas été vérifié');
+        if (user.role === 'ELEVE' && !user.emailVerifiedAt) {
+            throw new common_1.UnauthorizedException('Email verification is required.');
         }
         const passwordIsValid = await bcrypt.compare(dto.password, user.passwordHash);
         if (!passwordIsValid) {
@@ -248,7 +248,7 @@ let AuthService = class AuthService {
             message: 'Connexion réussie',
             user: {
                 id: user.id,
-                phone: user.phone,
+                email: user.email,
                 role: user.role,
                 status: user.status,
                 canPublish: user.canPublish,
@@ -275,16 +275,16 @@ let AuthService = class AuthService {
             message: 'Déconnexion effectuée',
         };
     }
-    async forgotPassword(phone) {
-        await this.otpService.requestCode(phone, client_1.OtpPurpose.REINITIALISATION);
+    async forgotPassword(email) {
+        await this.otpService.requestCode(email, client_1.OtpPurpose.REINITIALISATION);
         return {
-            message: 'Si ce numéro correspond à un compte, un code de réinitialisation a été envoyé.',
+            message: 'If this email matches an account, a password reset code was sent by email.',
         };
     }
-    async resetPassword(phone, code, newPassword) {
-        await this.otpService.verifyCode(phone, code, client_1.OtpPurpose.REINITIALISATION);
+    async resetPassword(email, code, newPassword) {
+        await this.otpService.verifyCode(email, code, client_1.OtpPurpose.REINITIALISATION);
         const user = await this.prisma.user.findUnique({
-            where: { phone },
+            where: { email: email.trim().toLowerCase() },
             select: { id: true },
         });
         if (!user) {

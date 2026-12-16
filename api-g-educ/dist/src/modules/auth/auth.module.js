@@ -11,6 +11,7 @@ const common_1 = require("@nestjs/common");
 const jwt_1 = require("@nestjs/jwt");
 const passport_1 = require("@nestjs/passport");
 const config_1 = require("@nestjs/config");
+const email_module_1 = require("../../common/email/email.module");
 const app_constants_1 = require("../../common/config/app.constants");
 const auth_controller_1 = require("./controllers/auth.controller");
 const auth_service_1 = require("./services/auth.service");
@@ -25,6 +26,7 @@ exports.AuthModule = AuthModule;
 exports.AuthModule = AuthModule = __decorate([
     (0, common_1.Module)({
         imports: [
+            email_module_1.EmailModule,
             passport_1.PassportModule.register({
                 defaultStrategy: 'jwt',
             }),

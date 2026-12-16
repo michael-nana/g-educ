@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { ConfigService } from '@nestjs/config';
+import { EmailModule } from '../../common/email/email.module';
 
 import { APP_CONFIG } from '../../common/config/app.constants';
 
@@ -16,6 +17,7 @@ import { RolesGuard } from './guards/roles.guard';
 
 @Module({
   imports: [
+    EmailModule,
     PassportModule.register({
       defaultStrategy: 'jwt',
     }),

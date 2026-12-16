@@ -13,10 +13,10 @@ export declare class AuthService {
     private readonly otpService;
     private readonly refreshTokenService;
     constructor(prisma: PrismaService, jwtService: JwtService, configService: ConfigService, otpService: OtpService, refreshTokenService: RefreshTokenService);
-    requestRegistrationOtp(phone: string): Promise<{
+    requestRegistrationOtp(email: string): Promise<{
         message: string;
     }>;
-    verifyRegistrationOtp(phone: string, code: string): Promise<{
+    verifyRegistrationOtp(email: string, code: string): Promise<{
         message: string;
         verificationToken: string;
     }>;
@@ -30,7 +30,7 @@ export declare class AuthService {
                 academicYearId: string;
             };
             id: string;
-            phone: string;
+            email: string | null;
             role: import("../../../generated/prisma/enums").Role;
             status: import("../../../generated/prisma/enums").UserStatus;
         };
@@ -42,7 +42,7 @@ export declare class AuthService {
         message: string;
         user: {
             id: string;
-            phone: string;
+            email: string | null;
             role: import("../../../generated/prisma/enums").Role;
             status: "ACTIF";
             canPublish: boolean;
@@ -61,10 +61,10 @@ export declare class AuthService {
     logout(refreshToken: string, deviceToken?: string): Promise<{
         message: string;
     }>;
-    forgotPassword(phone: string): Promise<{
+    forgotPassword(email: string): Promise<{
         message: string;
     }>;
-    resetPassword(phone: string, code: string, newPassword: string): Promise<{
+    resetPassword(email: string, code: string, newPassword: string): Promise<{
         message: string;
     }>;
     changePassword(userId: string, dto: ChangePasswordDto): Promise<{

@@ -37,14 +37,14 @@ export class AuthController {
   requestRegistrationOtp(
     @Body() dto: RequestRegistrationOtpDto,
   ) {
-    return this.authService.requestRegistrationOtp(dto.phone);
+    return this.authService.requestRegistrationOtp(dto.email);
   }
 
   @Post('registration/verify')
   @ApiOperation({ summary: 'Vérifier le code OTP d’inscription' })
   verifyRegistrationOtp(@Body() dto: VerifyOtpDto) {
     return this.authService.verifyRegistrationOtp(
-      dto.phone,
+      dto.email,
       dto.code,
     );
   }
@@ -79,14 +79,14 @@ logout(@Body() dto: LogoutDto) {
   @Post('forgot-password')
   @ApiOperation({ summary: 'Demander un code de réinitialisation' })
   forgotPassword(@Body() dto: ForgotPasswordDto) {
-    return this.authService.forgotPassword(dto.phone);
+    return this.authService.forgotPassword(dto.email);
   }
 
   @Post('reset-password')
   @ApiOperation({ summary: 'Réinitialiser le mot de passe' })
   resetPassword(@Body() dto: ResetPasswordDto) {
     return this.authService.resetPassword(
-      dto.phone,
+      dto.email,
       dto.code,
       dto.newPassword,
     );

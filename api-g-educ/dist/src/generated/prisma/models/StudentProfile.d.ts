@@ -410,9 +410,6 @@ export type StudentProfileUncheckedUpdateOneWithoutUserNestedInput = {
     connect?: Prisma.StudentProfileWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.StudentProfileUpdateToOneWithWhereWithoutUserInput, Prisma.StudentProfileUpdateWithoutUserInput>, Prisma.StudentProfileUncheckedUpdateWithoutUserInput>;
 };
-export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null;
-};
 export type StudentProfileCreateNestedOneWithoutEnrollmentsInput = {
     create?: Prisma.XOR<Prisma.StudentProfileCreateWithoutEnrollmentsInput, Prisma.StudentProfileUncheckedCreateWithoutEnrollmentsInput>;
     connectOrCreate?: Prisma.StudentProfileCreateOrConnectWithoutEnrollmentsInput;

@@ -1,4 +1,4 @@
-﻿import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -89,8 +89,8 @@ function ClassChip({
 /* ---------- Écran ---------- */
 export default function CompleteRegistration() {
   const { showDialog } = useAppDialog();
-  const { phone, verificationToken } = useLocalSearchParams<{
-    phone: string;
+  const { email, verificationToken } = useLocalSearchParams<{
+    email: string;
     verificationToken: string;
   }>();
 
@@ -152,7 +152,7 @@ export default function CompleteRegistration() {
 
     try {
       await authService.register({
-        phone,
+        email,
         password,
         verificationToken,
         displayName: name.trim(),

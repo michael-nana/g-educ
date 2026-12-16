@@ -13,7 +13,7 @@ const nestjs_cls_1 = require("nestjs-cls");
 const throttler_1 = require("@nestjs/throttler");
 const core_1 = require("@nestjs/core");
 const environment_validation_1 = require("./common/config/environment.validation");
-const sms_module_1 = require("./common/sms/sms.module");
+const email_module_1 = require("./common/email/email.module");
 const cls_module_1 = require("./common/cls/cls.module");
 const schedule_1 = require("@nestjs/schedule");
 const prisma_module_1 = require("./prisma/prisma.module");
@@ -55,7 +55,7 @@ exports.AppModule = AppModule = __decorate([
                 },
             }),
             prisma_module_1.PrismaModule,
-            sms_module_1.SmsModule,
+            email_module_1.EmailModule,
             cls_module_1.ContextClsModule,
             auth_module_1.AuthModule,
             audit_module_1.AuditModule,

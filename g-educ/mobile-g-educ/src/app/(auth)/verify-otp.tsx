@@ -1,4 +1,4 @@
-﻿import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -21,13 +21,6 @@ const TOTAL_STEPS = 3;
 const RESEND_SECONDS = 60;
 const VALID_MINUTES = 5;
 
-/** +22670123456 → +226 70 12 34 56 */
-function formatPhone(phone: string) {
-  const match = phone.match(/^\+226(\d{8})$/);
-  if (!match) return phone;
-  return `+226 ${match[1].replace(/(\d{2})(?=\d)/g, '$1 ')}`;
-}
-
 /** 42 → 0:42 */
 function formatTime(seconds: number) {
   const m = Math.floor(seconds / 60);
@@ -36,7 +29,7 @@ function formatTime(seconds: number) {
 }
 
 export default function VerifyOtp() {
-  const { phone = '' } = useLocalSearchParams<{ phone: string }>();
+  const { email = '' } = useLocalSearchParams<{ email: string }>();
 
   const [code, setCode] = useState('');
   const [focused, setFocused] = useState(true);
@@ -59,10 +52,10 @@ export default function VerifyOtp() {
       setNotice('');
 
       try {
-        const result = await authService.verifyRegistrationOtp(phone, value);
+        const result = await authService.verifyRegistrationOtp(email, value);
         router.push({
           pathname: '/(auth)/complete-registration',
-          params: { phone, verificationToken: result.verificationToken },
+          params: { email, verificationToken: result.verificationToken },
         });
       } catch (e) {
         setError(e instanceof Error ? e.message : 'Code invalide.');
@@ -71,7 +64,7 @@ export default function VerifyOtp() {
         setBusy(false);
       }
     },
-    [phone],
+    [email],
   );
 
   // Vérifie automatiquement dès que les 6 chiffres sont saisis
@@ -87,7 +80,7 @@ export default function VerifyOtp() {
     setNotice('');
 
     try {
-      await authService.requestRegistrationOtp(phone);
+      await authService.requestRegistrationOtp(email);
       setCode('');
       setSeconds(RESEND_SECONDS);
       setNotice('Un nouveau code vient de t’être envoyé.');
@@ -134,9 +127,7 @@ export default function VerifyOtp() {
             Entre le <Text style={s.italic}>code</Text>
           </Text>
 
-          <Text style={s.subtitle}>
-            Envoyé au <Text style={s.phone}>{formatPhone(phone)}</Text>
-          </Text>
+          <Text style={s.subtitle}>Code envoye a <Text style={s.email}>{email}</Text></Text>
 
           {/* 6 cases ; le vrai champ est invisible et couvre toute la rangée */}
           <View style={s.boxes}>
@@ -161,7 +152,7 @@ export default function VerifyOtp() {
               onBlur={() => setFocused(false)}
               keyboardType="number-pad"
               textContentType="oneTimeCode"
-              autoComplete="sms-otp"
+              autoComplete="one-time-code"
               maxLength={CODE_LENGTH}
               editable={!busy}
               autoFocus
@@ -242,7 +233,7 @@ const s = StyleSheet.create({
     marginTop: 10,
     marginBottom: 28,
   },
-  phone: { color: colors.ink, fontWeight: '700' },
+  email: { color: colors.ink, fontWeight: '700' },
 
   boxes: { flexDirection: 'row', gap: 8 },
   box: {

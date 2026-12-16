@@ -1,4 +1,4 @@
-﻿services:
+services:
   db:
     image: postgres:16
     restart: unless-stopped
@@ -28,6 +28,12 @@
     command: ["sh", "-c", "npx prisma generate && npx prisma migrate deploy && npm run start:dev"]
     environment:
       NODE_ENV: development
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-console}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      GMAIL_USER: ${GMAIL_USER:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-G-Educ}
       PORT: 3000
       DATABASE_URL: postgresql://app:app_password@db:5432/eleves_bf?schema=public
       JWT_ACCESS_SECRET: local-development-access-secret-change-me

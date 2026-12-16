@@ -81,7 +81,7 @@ async function handleLogout() {
 
           <div className="header-user-info">
             <strong>Administrateur</strong>
-            <span>{user?.phone ?? 'Administrateur'}</span>
+            <span>{user?.email ?? 'Administrateur'}</span>
           </div>
 
           <Icon name="chevron" size={15} />

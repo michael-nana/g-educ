@@ -14,12 +14,12 @@ export declare class MeController {
     getMe(user: AuthenticatedUser): Promise<{
         id: string;
         createdAt: Date;
-        phone: string;
+        email: string | null;
+        emailVerifiedAt: Date | null;
         role: Role;
         status: import("../../../generated/prisma/enums").UserStatus;
         canPublish: boolean;
         mustChangePassword: boolean;
-        phoneVerifiedAt: Date | null;
         lastLoginAt: Date | null;
         studentProfile: {
             id: string;

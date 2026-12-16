@@ -1,5 +1,5 @@
 export declare class LoginDto {
-    phone: string;
+    email: string;
     password: string;
     deviceId: string;
     deviceName?: string;

@@ -5,7 +5,7 @@ import { ClsModule } from 'nestjs-cls';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { validateEnvironment } from './common/config/environment.validation';
-import { SmsModule } from './common/sms/sms.module';
+import { EmailModule } from './common/email/email.module';
 import { ContextClsModule } from './common/cls/cls.module';
 import { ScheduleModule } from '@nestjs/schedule';
 
@@ -47,7 +47,7 @@ import { ProgressModule } from './modules/progress/progress.module';
     }),
 
     PrismaModule,
-    SmsModule,
+    EmailModule,
     ContextClsModule,
     AuthModule,
     AuditModule,

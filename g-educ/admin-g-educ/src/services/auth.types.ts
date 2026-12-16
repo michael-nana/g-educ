@@ -5,7 +5,7 @@ export type UserRole =
 
 export interface AuthUser {
   id: string
-  phone: string
+  email: string
   role: UserRole
   status: string
   canPublish: boolean
@@ -17,7 +17,7 @@ export interface AuthUser {
 }
 
 export interface LoginCredentials {
-  phone: string
+  email: string
   password: string
   deviceId: string
   deviceName?: string

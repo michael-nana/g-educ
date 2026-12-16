@@ -111,7 +111,7 @@ export default function UsersPage() {
   const [editRole, setEditRole] = useState<UserRole>('ELEVE');
   const [editCanPublish, setEditCanPublish] = useState(false);
 
-  const [staffPhone, setStaffPhone] = useState('+226');
+  const [staffEmail, setStaffEmail] = useState('');
   const [staffRole, setStaffRole] = useState<StaffRole>('ENSEIGNANT');
   const [staffCanPublish, setStaffCanPublish] = useState(false);
   const [staffIds, setStaffIds] = useState<string[]>([]);
@@ -244,10 +244,10 @@ export default function UsersPage() {
     try {
       if (action === 'suspend') {
         await usersService.suspend(user.id);
-        setSuccessMessage(`Le compte ${user.phone} a été suspendu.`);
+        setSuccessMessage(`Le compte ${user.email ?? 'ce compte'} a été suspendu.`);
       } else {
         await usersService.reactivate(user.id);
-        setSuccessMessage(`Le compte ${user.phone} a été réactivé.`);
+        setSuccessMessage(`Le compte ${user.email ?? 'ce compte'} a été réactivé.`);
       }
       setPendingStatusAction(null);
       refreshUsers();
@@ -273,7 +273,7 @@ export default function UsersPage() {
   }
 
   function resetCreateForm() {
-    setStaffPhone('+226');
+    setStaffEmail('');
     setStaffRole('ENSEIGNANT');
     setStaffCanPublish(false);
     setStaffIds([]);
@@ -301,7 +301,7 @@ export default function UsersPage() {
     }
 
     const payload: CreateStaffDto = {
-      phone: staffPhone.trim(),
+      email: staffEmail.trim().toLowerCase(),
       role: staffRole,
       canPublish: staffRole === 'ENSEIGNANT' ? staffCanPublish : false,
       ...(staffRole === 'ENSEIGNANT' ? { classSubjectIds } : {}),
@@ -335,7 +335,7 @@ export default function UsersPage() {
           className="users-add-button"
           onClick={() => {
             resetCreateForm();
-            document.getElementById('staff-phone')?.focus();
+            document.getElementById('staff-email')?.focus();
           }}
         >
           <Icon name="plus" size={16} />
@@ -378,7 +378,7 @@ export default function UsersPage() {
               <Icon name="search" size={16} />
               <input
                 type="search"
-                placeholder="Téléphone ou nom"
+                placeholder="Email ou nom"
                 value={search}
                 onChange={(e) => handleSearchChange(e.target.value)}
               />
@@ -431,7 +431,7 @@ export default function UsersPage() {
                             <span className="users-avatar">{initials(name)}</span>
                             <div>
                               <strong>{name}</strong>
-                              <span>{user.phone}</span>
+                              <span>{user.email ?? 'Email absent'}</span>
                             </div>
                           </div>
                         </td>
@@ -582,17 +582,9 @@ export default function UsersPage() {
               </div>
 
               <label className="users-field">
-                <span>Téléphone</span>
-                <input
-                  id="staff-phone"
-                  type="tel"
-                  value={staffPhone}
-                  onChange={(e) => setStaffPhone(e.target.value)}
-                  placeholder="+226XXXXXXXX"
-                  pattern="^\+226\d{8}$"
-                  required
-                />
-                <small>+226 suivi de 8 chiffres.</small>
+                <span>Adresse email</span>
+                <input id="staff-email" type="email" value={staffEmail} onChange={(e) => setStaffEmail(e.target.value)} placeholder="nom@exemple.com" autoComplete="email" required />
+                <small>Identifiant de connexion et adresse de recuperation du compte.</small>
               </label>
 
               <div className="users-field">
@@ -704,7 +696,7 @@ export default function UsersPage() {
           }
           message={`Voulez-vous vraiment ${
             pendingStatusAction.action === 'suspend' ? 'suspendre' : 'réactiver'
-          } le compte ${pendingStatusAction.user.phone} ?`}
+          } le compte ${pendingStatusAction.user.email ?? 'compte'} ?`}
           confirmLabel={
             pendingStatusAction.action === 'suspend' ? 'Suspendre' : 'Réactiver'
           }
@@ -757,14 +749,14 @@ export default function UsersPage() {
                 ) : (
                   <>
                     <div className="users-detail-grid">
-                      <div><span>Téléphone</span><strong>{userDetails.phone}</strong></div>
+                      <div><span>Email</span><strong>{userDetails.email ?? 'Email absent'}</strong></div>
                       <div><span>Rôle</span><strong>{roleLabels[userDetails.role]}</strong></div>
                       <div><span>Statut</span><strong>{statusLabels[userDetails.status]}</strong></div>
                       <div>
                         <span>Publication</span>
                         <strong>{userDetails.canPublish ? 'Autorisée' : 'Non autorisée'}</strong>
                       </div>
-                      <div><span>Téléphone vérifié le</span><strong>{formatDate(userDetails.phoneVerifiedAt)}</strong></div>
+                      <div><span>Date de verification email</span><strong>{formatDate(userDetails.emailVerifiedAt)}</strong></div>
                       <div><span>Dernière connexion</span><strong>{formatDate(userDetails.lastLoginAt)}</strong></div>
                       <div><span>Compte créé le</span><strong>{formatDate(userDetails.createdAt)}</strong></div>
                       <div>

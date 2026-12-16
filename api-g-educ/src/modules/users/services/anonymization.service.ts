@@ -58,7 +58,9 @@ export class AnonymizationService {
       await tx.user.update({
         where: { id: user.id },
         data: {
-          phone: `ANON-${suffix}`,
+          phone: null,
+          email: null,
+          emailVerifiedAt: null,
           passwordHash: randomBytes(48).toString('hex'),
           canPublish: false,
           mustChangePassword: false,

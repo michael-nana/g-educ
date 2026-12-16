@@ -10,7 +10,8 @@ export declare class StaffService {
         user: {
             id: string;
             createdAt: Date;
-            phone: string;
+            phone: string | null;
+            email: string | null;
             role: Role;
             status: import("../../../generated/prisma/enums").UserStatus;
             canPublish: boolean;

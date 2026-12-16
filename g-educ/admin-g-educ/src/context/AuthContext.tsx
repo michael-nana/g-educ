@@ -19,7 +19,7 @@ interface AuthContextType {
   user: AuthUser | null
   isAuthenticated: boolean
   isLoading: boolean
-  login: (phone: string, password: string) => Promise<void>
+  login: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
 }
 
@@ -45,9 +45,9 @@ export function AuthProvider({
   }, [])
 
   const login = useCallback(
-    async (phone: string, password: string) => {
+    async (email: string, password: string) => {
       const response = await authService.login({
-        phone,
+        email,
         password,
       })
 

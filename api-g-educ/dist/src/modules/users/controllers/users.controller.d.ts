@@ -13,7 +13,8 @@ export declare class UsersController {
         user: {
             id: string;
             createdAt: Date;
-            phone: string;
+            phone: string | null;
+            email: string | null;
             role: Role;
             status: import("../../../generated/prisma/enums").UserStatus;
             canPublish: boolean;
@@ -26,7 +27,8 @@ export declare class UsersController {
         data: {
             id: string;
             createdAt: Date;
-            phone: string;
+            phone: string | null;
+            email: string | null;
             role: Role;
             status: import("../../../generated/prisma/enums").UserStatus;
             canPublish: boolean;
@@ -48,7 +50,9 @@ export declare class UsersController {
     findOne(id: string): Promise<{
         id: string;
         createdAt: Date;
-        phone: string;
+        phone: string | null;
+        email: string | null;
+        emailVerifiedAt: Date | null;
         role: Role;
         status: import("../../../generated/prisma/enums").UserStatus;
         canPublish: boolean;
@@ -70,7 +74,7 @@ export declare class UsersController {
     }>;
     update(admin: AuthenticatedUser, id: string, dto: UpdateUserDto): Promise<{
         id: string;
-        phone: string;
+        phone: string | null;
         role: Role;
         status: import("../../../generated/prisma/enums").UserStatus;
         canPublish: boolean;

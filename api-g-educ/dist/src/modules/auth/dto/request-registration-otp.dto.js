@@ -13,15 +13,12 @@ exports.RequestRegistrationOtpDto = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class RequestRegistrationOtpDto {
-    phone;
+    email;
 }
 exports.RequestRegistrationOtpDto = RequestRegistrationOtpDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({
-        example: '+22670123456',
-        description: 'Numéro de téléphone au format international E.164',
-    }),
-    (0, class_validator_1.IsPhoneNumber)(),
+    (0, swagger_1.ApiProperty)({ example: 'eleve@example.com' }),
+    (0, class_validator_1.IsEmail)(),
     __metadata("design:type", String)
-], RequestRegistrationOtpDto.prototype, "phone", void 0);
+], RequestRegistrationOtpDto.prototype, "email", void 0);
 //# sourceMappingURL=request-registration-otp.dto.js.map

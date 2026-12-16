@@ -1,5 +1,5 @@
 export declare class ResetPasswordDto {
-    phone: string;
+    email: string;
     code: string;
     newPassword: string;
 }

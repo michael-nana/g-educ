@@ -3103,6 +3103,8 @@ export type TeacherAssignmentScalarFieldEnum = (typeof TeacherAssignmentScalarFi
 export declare const UserScalarFieldEnum: {
     readonly id: "id";
     readonly phone: "phone";
+    readonly email: "email";
+    readonly emailVerifiedAt: "emailVerifiedAt";
     readonly passwordHash: "passwordHash";
     readonly role: "role";
     readonly status: "status";
@@ -3151,7 +3153,7 @@ export declare const ClassChangeRequestScalarFieldEnum: {
 export type ClassChangeRequestScalarFieldEnum = (typeof ClassChangeRequestScalarFieldEnum)[keyof typeof ClassChangeRequestScalarFieldEnum];
 export declare const OtpCodeScalarFieldEnum: {
     readonly id: "id";
-    readonly phone: "phone";
+    readonly email: "email";
     readonly purpose: "purpose";
     readonly codeHash: "codeHash";
     readonly expiresAt: "expiresAt";

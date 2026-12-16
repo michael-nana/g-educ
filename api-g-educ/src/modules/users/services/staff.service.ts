@@ -39,15 +39,13 @@ if (
       );
     }
 
-    const existing = await this.prisma.user.findUnique({
-      where: { phone: dto.phone },
+    const normalizedEmail = dto.email.trim().toLowerCase();
+    const emailAccount = await this.prisma.user.findUnique({
+      where: { email: normalizedEmail },
       select: { id: true },
     });
-
-    if (existing) {
-      throw new BadRequestException(
-        'Un compte utilise déjà ce numéro de téléphone.',
-      );
+    if (emailAccount) {
+      throw new BadRequestException('Cette adresse email est d?j? utilis?e.');
     }
 
     const classSubjectIds = dto.classSubjectIds ?? [];
@@ -74,7 +72,8 @@ if (
     const account = await this.prisma.$transaction(async (tx) => {
       const created = await tx.user.create({
         data: {
-          phone: dto.phone,
+          phone: null,
+          email: normalizedEmail,
           passwordHash,
           role: dto.role,
           status: 'ACTIF',
@@ -86,6 +85,7 @@ if (
         select: {
           id: true,
           phone: true,
+          email: true,
           role: true,
           status: true,
           canPublish: true,
@@ -109,7 +109,7 @@ if (
           entityType: 'User',
           entityId: created.id,
           after: {
-            phone: created.phone,
+            email: created.email,
             role: created.role,
             canPublish: created.canPublish,
             classSubjectIds,

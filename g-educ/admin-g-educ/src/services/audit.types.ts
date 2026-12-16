@@ -8,7 +8,8 @@ export interface AuditQuery {
 }
 
 export interface AuditActor {
-  phone: string;
+  phone: string | null;
+  email: string | null;
   studentProfile: {
     displayName: string;
   } | null;

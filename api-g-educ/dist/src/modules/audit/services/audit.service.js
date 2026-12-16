@@ -48,6 +48,7 @@ let AuditService = class AuditService {
                     user: {
                         select: {
                             phone: true,
+                            email: true,
                             studentProfile: {
                                 select: {
                                     displayName: true,

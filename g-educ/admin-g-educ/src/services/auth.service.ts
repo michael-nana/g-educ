@@ -19,11 +19,11 @@ import type {
 
 export const authService = {
   async login(credentials: {
-    phone: string;
+    email: string;
     password: string;
   }): Promise<LoginResponse> {
     const body = {
-      phone: credentials.phone,
+      email: credentials.email.trim().toLowerCase(),
       password: credentials.password,
       deviceId: getDeviceId(),
       deviceName: getDeviceName(),

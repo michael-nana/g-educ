@@ -168,6 +168,8 @@ export type TeacherAssignmentScalarFieldEnum = (typeof TeacherAssignmentScalarFi
 export const UserScalarFieldEnum = {
   id: 'id',
   phone: 'phone',
+  email: 'email',
+  emailVerifiedAt: 'emailVerifiedAt',
   passwordHash: 'passwordHash',
   role: 'role',
   status: 'status',
@@ -228,7 +230,7 @@ export type ClassChangeRequestScalarFieldEnum = (typeof ClassChangeRequestScalar
 
 export const OtpCodeScalarFieldEnum = {
   id: 'id',
-  phone: 'phone',
+  email: 'email',
   purpose: 'purpose',
   codeHash: 'codeHash',
   expiresAt: 'expiresAt',

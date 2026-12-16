@@ -15,7 +15,8 @@ export interface StudentProfile {
 
 export interface UserListItem {
   id: string;
-  phone: string;
+  email: string | null;
+  phone?: string | null;
   role: UserRole;
   status: UserStatus;
   canPublish: boolean;
@@ -26,6 +27,8 @@ export interface UserListItem {
 }
 
 export interface UserDetails extends Omit<UserListItem, 'studentProfile'> {
+  email: string | null;
+  emailVerifiedAt: string | null;
   phoneVerifiedAt: string | null;
   updatedAt: string;
   studentProfile: {
@@ -68,7 +71,7 @@ export interface UpdateUserDto {
 
 export interface UpdateUserResponse {
   id: string;
-  phone: string;
+  email: string | null;
   role: UserRole;
   canPublish: boolean;
   status: UserStatus;
@@ -82,7 +85,7 @@ export interface UserStatusResponse {
 export type StaffRole = 'ENSEIGNANT' | 'MODERATEUR';
 
 export interface CreateStaffDto {
-  phone: string;
+  email: string;
   role: StaffRole;
   canPublish?: boolean;
   classSubjectIds?: string[];
@@ -91,7 +94,8 @@ export interface CreateStaffDto {
 export interface CreateStaffResponse {
   user: {
     id: string;
-    phone: string;
+    email: string;
+    phone?: string | null;
     role: StaffRole;
     status: UserStatus;
     canPublish: boolean;

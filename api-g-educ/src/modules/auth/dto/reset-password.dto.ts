@@ -1,16 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsPhoneNumber,
-  IsString,
-  Matches,
-  MinLength,
-  MaxLength,
-} from 'class-validator';
+import { IsEmail, IsString, Matches, MinLength, MaxLength } from 'class-validator';
 
 export class ResetPasswordDto {
-  @ApiProperty({ example: '+22670123456' })
-  @IsPhoneNumber()
-  phone!: string;
+  @ApiProperty({ example: 'eleve@example.com' })
+  @IsEmail()
+  email!: string;
 
   @ApiProperty({ example: '123456' })
   @Matches(/^\d{6}$/)

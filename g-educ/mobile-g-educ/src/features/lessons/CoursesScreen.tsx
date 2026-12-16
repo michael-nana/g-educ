@@ -2,7 +2,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { File } from 'expo-file-system';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { CoursesSkeleton, OfflineSkeleton } from './CoursesSkeleton';
 import { EmptyState, ErrorState } from '../../components/ui/Feedback';
 import { Screen } from '../../components/ui/Screen';
@@ -13,6 +13,9 @@ import { offlineDownloads, type OfflineDownload } from '../../services/offline-d
 import { useAppDialog } from '../../components/ui/AppDialog';
 import { useAuth } from '../../state/AuthProvider';
 import { colors } from '../../theme/colors';
+
+// TODO: corriger le nom du fichier de la mascotte « hibou avec lunettes et livre »
+const MASCOT = require('../../../assets/cours.webp');
 
 type Tab = 'all' | 'active' | 'offline';
 
@@ -210,7 +213,7 @@ export default function CoursesScreen() {
         </View>
       </View>
 
-      {/* ---------- Résumé global ---------- */}
+      {/* ---------- Résumé global + mascotte ---------- */}
       {showSummary && (
         <View style={s.summary}>
           <View style={s.summaryTop}>
@@ -218,14 +221,21 @@ export default function CoursesScreen() {
               <Text style={s.summaryPercent}>{overall.percent} %</Text>
               <Text style={s.summaryLabel}>de ton programme terminé</Text>
             </View>
-            <View style={s.summaryIcon}>
-              <Ionicons name="trophy-outline" size={22} color="#fff" />
-            </View>
           </View>
           <ProgressBar percent={overall.percent} onDark height={8} />
           <Text style={s.summaryFoot}>
             {overall.done} leçon{overall.done > 1 ? 's' : ''} terminée{overall.done > 1 ? 's' : ''} sur {overall.total}
           </Text>
+
+          {/* Mascotte à droite, dans la carte */}
+          <Image
+            source={MASCOT}
+            style={s.mascot}
+            resizeMode="contain"
+            pointerEvents="none"
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+          />
         </View>
       )}
 
@@ -447,24 +457,28 @@ const s = StyleSheet.create({
 
   /* Résumé */
   summary: {
+    minHeight: 170,
     padding: 20,
+    paddingRight: 130, // laisse la place à la mascotte à droite
     borderRadius: 26,
     backgroundColor: colors.ink,
     marginBottom: 16,
     gap: 14,
+    justifyContent: 'center',
   },
   summaryTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   summaryPercent: { fontSize: 40, fontWeight: '800', letterSpacing: -1.6, color: '#fff' },
   summaryLabel: { fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 2 },
-  summaryIcon: {
-    width: 46,
-    height: 46,
-    borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.14)',
-  },
   summaryFoot: { fontSize: 12, fontWeight: '600', color: 'rgba(255,255,255,0.7)' },
+
+  /* Mascotte (dans la carte) */
+  mascot: {
+    position: 'absolute',
+    right: 0,
+    bottom: 10,
+    width: 155,
+    height: 155,
+  },
 
   /* Recherche */
   search: {

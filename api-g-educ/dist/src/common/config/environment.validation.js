@@ -17,6 +17,25 @@ function validateEnvironment(environment) {
     if (missing.length > 0) {
         throw new Error(`Missing required environment variables: ${missing.join(', ')}`);
     }
+    const emailProvider = environment.EMAIL_PROVIDER?.trim() || 'console';
+    if (!['console', 'resend', 'gmail'].includes(emailProvider)) {
+        throw new Error('EMAIL_PROVIDER must be console, resend, or gmail.');
+    }
+    if (emailProvider === 'gmail') {
+        const missingGmailConfig = ['GMAIL_USER', 'GMAIL_APP_PASSWORD'].filter((key) => !environment[key]?.trim());
+        if (missingGmailConfig.length > 0) {
+            throw new Error(`Missing required Gmail environment variables: ${missingGmailConfig.join(', ')}`);
+        }
+    }
+    if (emailProvider === 'resend') {
+        const missingEmailConfig = ['RESEND_API_KEY', 'EMAIL_FROM'].filter((key) => !environment[key]?.trim());
+        if (missingEmailConfig.length > 0) {
+            throw new Error(`Missing required email environment variables: ${missingEmailConfig.join(', ')}`);
+        }
+    }
+    if (environment.NODE_ENV === 'production' && emailProvider === 'console') {
+        throw new Error('Production requires a real email provider (gmail or resend).');
+    }
     return environment;
 }
 //# sourceMappingURL=environment.validation.js.map

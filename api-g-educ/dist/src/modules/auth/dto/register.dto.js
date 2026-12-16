@@ -13,7 +13,7 @@ exports.RegisterDto = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class RegisterDto {
-    phone;
+    email;
     password;
     verificationToken;
     displayName;
@@ -22,10 +22,10 @@ class RegisterDto {
 }
 exports.RegisterDto = RegisterDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: '+22670123456' }),
-    (0, class_validator_1.IsPhoneNumber)(),
+    (0, swagger_1.ApiProperty)({ example: 'eleve@example.com' }),
+    (0, class_validator_1.IsEmail)(),
     __metadata("design:type", String)
-], RegisterDto.prototype, "phone", void 0);
+], RegisterDto.prototype, "email", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 'MotDePasse123' }),
     (0, class_validator_1.IsString)(),

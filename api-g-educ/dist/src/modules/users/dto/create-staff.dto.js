@@ -13,17 +13,16 @@ exports.CreateStaffDto = void 0;
 const class_validator_1 = require("class-validator");
 const client_1 = require("../../../generated/prisma/client");
 class CreateStaffDto {
-    phone;
+    email;
     role;
     canPublish;
     classSubjectIds;
 }
 exports.CreateStaffDto = CreateStaffDto;
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Matches)(/^\+226\d{8}$/),
+    (0, class_validator_1.IsEmail)(),
     __metadata("design:type", String)
-], CreateStaffDto.prototype, "phone", void 0);
+], CreateStaffDto.prototype, "email", void 0);
 __decorate([
     (0, class_validator_1.IsEnum)(client_1.Role),
     __metadata("design:type", String)

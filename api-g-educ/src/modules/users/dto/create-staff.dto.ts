@@ -3,18 +3,15 @@ import {
   IsArray,
   IsBoolean,
   IsEnum,
-  IsNotEmpty,
+  IsEmail,
   IsOptional,
-  IsString,
-  Matches,
   IsUUID,
 } from 'class-validator';
 import { Role } from '../../../generated/prisma/client';
 
 export class CreateStaffDto {
-  @IsString()
-  @Matches(/^\+226\d{8}$/)
-  phone!: string;
+  @IsEmail()
+  email!: string;
 
   @IsEnum(Role)
   role!: Role;

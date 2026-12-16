@@ -18,39 +18,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../../state/AuthProvider';
 import { colors, radius } from '../../theme/colors';
 
-const COUNTRY_CODE = '+226';
-const FLAG = '🇧🇫';
-const LOCAL_LENGTH = 8;
-
-/** Garde uniquement les chiffres, retire un éventuel +226 collé, limite à 8 chiffres. */
-function cleanDigits(text: string) {
-  let digits = text.replace(/\D/g, '');
-  if (digits.startsWith('226') && digits.length > LOCAL_LENGTH) digits = digits.slice(3);
-  return digits.slice(0, LOCAL_LENGTH);
-}
-
-/** 70123456 → 70 12 34 56 */
-function formatLocal(digits: string) {
-  return digits.replace(/(\d{2})(?=\d)/g, '$1 ');
-}
-
 export default function LoginScreen() {
   const { signIn } = useAuth();
 
-  const [digits, setDigits] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [focus, setFocus] = useState<'phone' | 'password' | null>(null);
+  const [focus, setFocus] = useState<'email' | 'password' | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const phoneValid = digits.length === LOCAL_LENGTH;
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   async function submit() {
     if (busy) return;
 
-    if (!phoneValid) {
-      setError('Saisis ton numéro à 8 chiffres.');
+    if (!emailValid) {
+      setError('Enter a valid email address.');
       return;
     }
     if (!password) {
@@ -62,7 +46,7 @@ export default function LoginScreen() {
     setBusy(true);
 
     try {
-      await signIn(`${COUNTRY_CODE}${digits}`, password);
+      await signIn(email.trim().toLowerCase(), password);
       router.replace('/(student)/(tabs)');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Connexion impossible. Réessaie.');
@@ -116,39 +100,14 @@ export default function LoginScreen() {
             </Text>
             <Text style={s.caption}>Connecte-toi pour continuer ton parcours.</Text>
 
-            {/* Téléphone */}
-            <View style={[s.field, focus === 'phone' && s.fieldFocus]}>
-              <Text style={s.flag}>{FLAG}</Text>
-              <Text style={s.prefix}>{COUNTRY_CODE}</Text>
-              <View style={s.divider} />
-
+            {/* Email */}
+            <View style={[s.field, focus === 'email' && s.fieldFocus]}>
+              <Ionicons name="mail-outline" size={19} color={colors.ink} />
               <View style={s.fieldBody}>
-                <Text style={s.fieldLabel}>Numéro de téléphone</Text>
-                <TextInput
-                  value={formatLocal(digits)}
-                  onChangeText={(t) => {
-                    setDigits(cleanDigits(t));
-                    if (error) setError('');
-                  }}
-                  onFocus={() => setFocus('phone')}
-                  onBlur={() => setFocus(null)}
-                  placeholder="70 12 34 56"
-                  placeholderTextColor="#B8B8BC"
-                  keyboardType="number-pad"
-                  autoComplete="tel-national"
-                  textContentType="telephoneNumber"
-                  selectionColor={colors.ink}
-                  maxLength={LOCAL_LENGTH + 3}
-                  style={s.input}
-                  accessibilityLabel="Numéro de téléphone"
-                />
+                <Text style={s.fieldLabel}>Adresse email</Text>
+                <TextInput value={email} onChangeText={(value) => { setEmail(value); if (error) setError(''); }} onFocus={() => setFocus('email')} onBlur={() => setFocus(null)} placeholder="nom@exemple.com" placeholderTextColor="#B8B8BC" keyboardType="email-address" autoComplete="email" textContentType="emailAddress" autoCapitalize="none" autoCorrect={false} selectionColor={colors.ink} style={s.input} accessibilityLabel="Adresse email" />
               </View>
-
-              {phoneValid && (
-                <View style={s.valid}>
-                  <Ionicons name="checkmark" size={14} color="#fff" />
-                </View>
-              )}
+              {emailValid && <View style={s.valid}><Ionicons name="checkmark" size={14} color="#fff" /></View>}
             </View>
 
             {/* Mot de passe */}
@@ -193,7 +152,7 @@ export default function LoginScreen() {
                   size={15}
                   color={colors.ink}
                 />
-                <Text style={s.eyeText}>{showPassword ? 'Masquer' : 'Afficher'}</Text>
+                <Text style={s.eyeText}>{showPassword ? '' : ''}</Text>
               </Pressable>
             </View>
 

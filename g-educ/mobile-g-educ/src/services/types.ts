@@ -1,5 +1,5 @@
-﻿export type Id = string;
-export interface User { id: Id; phone?: string; displayName: string; role: 'ELEVE' | 'ENSEIGNANT' | 'ADMINISTRATEUR'; classId?: Id | null; schoolName?: string | null; studentProfile?: { displayName: string; schoolName?: string | null; classId?: Id | null } | null; status?: string; }
+export type Id = string;
+export interface User { id: Id; phone?: string | null; email?: string | null; displayName: string; role: 'ELEVE' | 'ENSEIGNANT' | 'ADMINISTRATEUR'; classId?: Id | null; schoolName?: string | null; studentProfile?: { displayName: string; schoolName?: string | null; classId?: Id | null } | null; status?: string; }
 export interface SessionResponse { user: User; accessToken: string; refreshToken: string; expiresIn?: number; }
 export interface ClassItem { id: Id; label: string; code?: string; level?: string; series?: string | null; }
 export interface Subject { id: Id; name: string; slug?: string; description?: string | null; }

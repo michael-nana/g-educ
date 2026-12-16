@@ -32,12 +32,12 @@ let UsersService = class UsersService {
             },
             select: {
                 id: true,
-                phone: true,
+                email: true,
                 role: true,
                 status: true,
                 canPublish: true,
                 mustChangePassword: true,
-                phoneVerifiedAt: true,
+                emailVerifiedAt: true,
                 lastLoginAt: true,
                 createdAt: true,
                 studentProfile: {
@@ -115,6 +115,7 @@ let UsersService = class UsersService {
             ...(dto.status && { status: dto.status }),
             ...(dto.search && {
                 OR: [
+                    { email: { contains: dto.search, mode: 'insensitive' } },
                     { phone: { contains: dto.search } },
                     {
                         studentProfile: {
@@ -135,6 +136,7 @@ let UsersService = class UsersService {
                 select: {
                     id: true,
                     phone: true,
+                    email: true,
                     role: true,
                     status: true,
                     canPublish: true,
@@ -168,6 +170,8 @@ let UsersService = class UsersService {
             select: {
                 id: true,
                 phone: true,
+                email: true,
+                emailVerifiedAt: true,
                 role: true,
                 status: true,
                 canPublish: true,

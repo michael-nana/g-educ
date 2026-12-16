@@ -1,16 +1,16 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsString,
-  IsPhoneNumber,
+  IsEmail,
   MinLength,
   MaxLength,
   IsOptional,
 } from 'class-validator';
 
 export class LoginDto {
-  @ApiProperty({ example: '+22670123456' })
-  @IsPhoneNumber()
-  phone!: string;
+  @ApiProperty({ example: 'eleve@example.com' })
+  @IsEmail()
+  email!: string;
 
   @ApiProperty({ example: 'MotDePasse123' })
   @IsString()

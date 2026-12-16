@@ -29,7 +29,7 @@ export declare class AuthController {
                 academicYearId: string;
             };
             id: string;
-            phone: string;
+            email: string | null;
             role: import("../../../generated/prisma/enums").Role;
             status: import("../../../generated/prisma/enums").UserStatus;
         };
@@ -41,7 +41,7 @@ export declare class AuthController {
         message: string;
         user: {
             id: string;
-            phone: string;
+            email: string | null;
             role: import("../../../generated/prisma/enums").Role;
             status: "ACTIF";
             canPublish: boolean;

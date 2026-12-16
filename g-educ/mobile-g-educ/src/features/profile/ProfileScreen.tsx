@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
@@ -15,6 +15,8 @@ import { tokenStorage } from '../../services/storage';
 import { useRemoteData } from '../../hooks/useRemoteData';
 import { colors } from '../../theme/colors';
 import { useAppDialog } from '../../components/ui/AppDialog';
+
+const MASCOT = require('../../../assets/profil.webp');
 
 const SERIF = Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' });
 
@@ -233,7 +235,7 @@ export default function ProfileScreen() {
         </Pressable>
       </View>
 
-      {/* Identité */}
+      {/* Identité + mascotte */}
       <View style={styles.identity}>
         <View>
           <View style={styles.avatar}>
@@ -247,9 +249,18 @@ export default function ProfileScreen() {
           </View>
         </View>
         <View style={styles.identityCopy}>
-          <Text style={styles.name}>{user?.displayName}</Text>
+          <Text style={styles.name} numberOfLines={1}>{user?.displayName}</Text>
           {!!subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
         </View>
+
+        <Image
+          source={MASCOT}
+          style={styles.mascot}
+          resizeMode="contain"
+          accessible={false}
+          accessibilityIgnoresInvertColors
+          pointerEvents="none"
+        />
       </View>
 
       {/* Modifier mon profil (via le bouton ···) */}
@@ -406,7 +417,16 @@ const styles = StyleSheet.create({
   },
   moreBtnActive: { backgroundColor: colors.ink, borderColor: colors.ink },
 
-  identity: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 18 },
+  /* Identité + mascotte */
+  identity: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    marginBottom: 18,
+    minHeight: 96,
+    paddingRight: 130, // laisse la place à la mascotte
+    zIndex: 0,
+  },
   avatar: { width: 58, height: 58, borderRadius: 29, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
   avatarLetter: { color: '#fff', fontSize: 18, fontWeight: '800' },
   avatarBadge: {
@@ -416,6 +436,13 @@ const styles = StyleSheet.create({
   identityCopy: { flex: 1 },
   name: { color: colors.ink, fontSize: 17, fontWeight: '800' },
   subtitle: { marginTop: 3, color: colors.textSecondary, fontSize: 11 },
+  mascot: {
+    position: 'absolute',
+    right: -6,
+    top: -34, // remonte vers le titre, comme sur la maquette
+    width: 150,
+    height: 150,
+  },
 
   stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 22 },
   statCard: { width: '48%', flexGrow: 1, minHeight: 92, padding: 14, borderRadius: 20, backgroundColor: colors.soft, justifyContent: 'space-between' },

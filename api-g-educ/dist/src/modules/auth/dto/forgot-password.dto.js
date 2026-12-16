@@ -13,12 +13,12 @@ exports.ForgotPasswordDto = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class ForgotPasswordDto {
-    phone;
+    email;
 }
 exports.ForgotPasswordDto = ForgotPasswordDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: '+22670123456' }),
-    (0, class_validator_1.IsPhoneNumber)(),
+    (0, swagger_1.ApiProperty)({ example: 'eleve@example.com' }),
+    (0, class_validator_1.IsEmail)(),
     __metadata("design:type", String)
-], ForgotPasswordDto.prototype, "phone", void 0);
+], ForgotPasswordDto.prototype, "email", void 0);
 //# sourceMappingURL=forgot-password.dto.js.map

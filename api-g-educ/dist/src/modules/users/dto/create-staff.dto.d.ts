@@ -1,6 +1,6 @@
 import { Role } from '../../../generated/prisma/client';
 export declare class CreateStaffDto {
-    phone: string;
+    email: string;
     role: Role;
     canPublish?: boolean;
     classSubjectIds?: string[];

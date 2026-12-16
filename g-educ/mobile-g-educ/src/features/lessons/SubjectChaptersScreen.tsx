@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/Feedback';
@@ -13,6 +13,8 @@ import { useAppDialog } from '../../components/ui/AppDialog';
 import { useAuth } from '../../state/AuthProvider';
 import { offlineCache } from '../../services/offline-cache';
 import { offlineDownloads } from '../../services/offline-downloads';
+
+const MASCOT = require('../../../assets/chapitre.webp');
 
 /* ---------- Utilitaires ---------- */
 function isLessonComplete(lesson: Lesson) {
@@ -70,6 +72,7 @@ export default function ChapterScreen() {
 
   const total = lessons.length;
   const done = lessons.filter(isLessonComplete).length;
+  const remaining = total - done; // leçons pas encore terminées
   const currentId = lessons.find((l) => !isLessonComplete(l))?.id;
 
   async function downloadChapter() {
@@ -141,21 +144,44 @@ export default function ChapterScreen() {
           <EmptyState title="Chapitre introuvable" body="Ce chapitre n’est plus disponible." />
         ) : (
           <>
-            {/* ---------- Titre + progression ---------- */}
-            <Text style={s.kicker}>Chapitre {chapterIndex + 1}</Text>
-            <Text style={s.title}>{chapter.title}</Text>
-
-            <View style={s.progressRow}>
-              <View
-                style={s.track}
-                accessibilityRole="progressbar"
-                accessibilityValue={{ min: 0, max: total, now: done }}
-              >
-                <View style={[s.fill, { width: total ? `${(done / total) * 100}%` : '0%' }]} />
+            {/* ---------- Titre + progression + mascotte ---------- */}
+            <View style={s.head}>
+              <View style={s.headCopy}>
+                <Text style={s.kicker}>Chapitre {chapterIndex + 1}</Text>
+                <Text style={s.title}>{chapter.title}</Text>
               </View>
-              <Text style={s.progressText}>
-                {done} sur {total}
-              </Text>
+
+              <View style={s.progressRow}>
+                <View
+                  style={s.track}
+                  accessibilityRole="progressbar"
+                  accessibilityValue={{ min: 0, max: total, now: done }}
+                >
+                  <View style={[s.fill, { width: total ? `${(done / total) * 100}%` : '0%' }]} />
+                </View>
+                <Text style={s.progressText}>
+                  {done} sur {total}
+                </Text>
+              </View>
+
+              {/* Mascotte posée sur la barre, avec sa bulle */}
+              {total > 0 && (
+                <View pointerEvents="none" style={s.mascotWrap}>
+                  <View style={s.bubble}>
+                    <Text style={s.bubbleText}>
+                      {remaining > 0 ? `Encore ${remaining} !` : 'Bravo !'}
+                    </Text>
+                    <View style={s.bubbleTail} />
+                  </View>
+                  <Image
+                    source={MASCOT}
+                    style={s.mascot}
+                    resizeMode="contain"
+                    accessibilityElementsHidden
+                    importantForAccessibility="no"
+                  />
+                </View>
+              )}
             </View>
 
             {/* ---------- Leçons (frise verticale) ---------- */}
@@ -283,6 +309,10 @@ const s = StyleSheet.create({
   topTitle: { flex: 1, textAlign: 'center', fontSize: 12, color: colors.textSecondary },
 
   content: { paddingHorizontal: 20, paddingTop: 26, paddingBottom: 24 },
+
+  /* Titre + progression + mascotte */
+  head: { marginBottom: 30 },
+  headCopy: { paddingRight: 150 }, // laisse la place à la mascotte à droite
   kicker: {
     fontFamily: 'Georgia',
     fontStyle: 'italic',
@@ -298,10 +328,50 @@ const s = StyleSheet.create({
     color: colors.ink,
   },
 
-  progressRow: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 20, marginBottom: 30 },
+  progressRow: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 20 },
   track: { flex: 1, height: 5, borderRadius: 3, backgroundColor: colors.soft, overflow: 'hidden' },
   fill: { height: 5, borderRadius: 3, backgroundColor: colors.ink },
   progressText: { fontSize: 13, fontWeight: '700', color: colors.ink },
+
+  /* Mascotte (posée sur la barre) */
+  mascotWrap: {
+    position: 'absolute',
+    right: -10,
+    bottom: 6,       // les pieds touchent la barre
+    width: 210,
+    height: 150,
+  },
+  mascot: {
+    position: 'absolute',
+    left: 35,
+    bottom: 0,
+    width: 115,
+    height: 120,
+  },
+  bubble: {
+    position: 'absolute',
+    right: 0,
+    top: 20,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 22,
+    backgroundColor: '#fff',
+    borderWidth: 1.5,
+    borderColor: '#E6E6E2',
+  },
+  bubbleText: { fontSize: 13, fontWeight: '600', color: colors.ink },
+  bubbleTail: {
+    position: 'absolute',
+    left: 10,        // position horizontale de la queue
+    bottom: -7,
+    width: 12,
+    height: 12,
+    backgroundColor: '#fff',
+    borderRightWidth: 1.5,
+    borderBottomWidth: 1.5,
+    borderColor: '#E6E6E2',
+    transform: [{ rotate: '75deg' }],
+  },
 
   /* Frise */
   timeline: {},

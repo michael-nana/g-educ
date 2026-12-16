@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { HomeSkeleton } from './HomeSkeleton';
 
 import { EmptyState, ErrorState } from '../../components/ui/Feedback';
@@ -12,6 +12,9 @@ import { studentService } from '../../services/student.service';
 import { authService } from '../../services/auth.service';
 import { useAuth } from '../../state/AuthProvider';
 import { colors } from '../../theme/colors';
+
+// TODO: corriger le chemin / nom du fichier vers ta mascotte dans assets
+const MASCOT = require('../../../assets/accueil.webp');
 
 /* ---------- Utilitaires ---------- */
 function capitalize(text: string) {
@@ -165,54 +168,71 @@ export default function HomeScreen() {
         <ErrorState message={error} onRetry={reload} />
       ) : (
         <>
-          {/* ---------- Carte « Reprendre » ---------- */}
-          <Pressable
-            onPress={() =>
-              lastLesson
-                ? router.push({
-                    pathname: '/(student)/lesson/[id]',
-                    params: { id: lastLesson.lesson.id },
-                  })
-                : goCourses()
-            }
-            accessibilityRole="button"
-            style={s.hero}
-          >
-            <View pointerEvents="none" style={s.orbit}>
-              <View style={s.orbitInner} />
+          {/* ---------- Carte « Reprendre » + mascotte ---------- */}
+          <View style={s.heroWrap}>
+            {/* Mascotte DERRIÈRE la carte (rendue avant, donc en dessous) */}
+            <View pointerEvents="none" style={s.mascotWrap}>
+                <View style={s.bubble}>
+                  <Text style={s.bubbleText}>Allez,{'\n'}on continue !</Text>
+                  <View style={s.bubbleTail} />
+                </View>
+              <Image
+                source={MASCOT}
+                style={s.mascot}
+                resizeMode="contain"
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+              />
             </View>
 
-            <View style={s.heroTop}>
-              <Ionicons name="book-outline" size={14} color="#B9B9B9" />
-              <Text style={s.heroCaption} numberOfLines={1}>
-                {lastLesson ? (lastLesson.lesson.chapter?.title ?? 'Leçon') : 'Ton espace d’apprentissage'}
+            <Pressable
+              onPress={() =>
+                lastLesson
+                  ? router.push({
+                      pathname: '/(student)/lesson/[id]',
+                      params: { id: lastLesson.lesson.id },
+                    })
+                  : goCourses()
+              }
+              accessibilityRole="button"
+              style={s.hero}
+            >
+              <View pointerEvents="none" style={s.orbit}>
+                <View style={s.orbitInner} />
+              </View>
+
+              <View style={s.heroTop}>
+                <Ionicons name="book-outline" size={14} color="#B9B9B9" />
+                <Text style={s.heroCaption} numberOfLines={1}>
+                  {lastLesson ? (lastLesson.lesson.chapter?.title ?? 'Leçon') : 'Ton espace d’apprentissage'}
+                </Text>
+              </View>
+
+              <Text style={s.heroTitle} numberOfLines={3}>
+                {lastLesson ? lastLesson.lesson.title : 'Choisis ta première leçon'}
               </Text>
-            </View>
 
-            <Text style={s.heroTitle} numberOfLines={3}>
-              {lastLesson ? lastLesson.lesson.title : 'Choisis ta première leçon'}
-            </Text>
+              <View style={s.heroBottom}>
+                <View style={s.heroProgress}>
+                  {lastLesson && (
+                    <>
+                      <View style={s.track}>
+                        <View style={[s.fill, { width: `${Math.max(4, percent)}%` }]} />
+                      </View>
+                      <View style={s.heroLabels}>
+                        <Text style={s.heroLabel}>{percent} % vu</Text>
+                        <Text style={s.heroLabel}>{100 - percent} % restant</Text>
+                      </View>
+                    </>
+                  )}
+                </View>
 
-            <View style={s.heroBottom}>
-              <View style={s.heroProgress}>
-                {lastLesson && (
-                  <>
-                    <View style={s.track}>
-                      <View style={[s.fill, { width: `${Math.max(4, percent)}%` }]} />
-                    </View>
-                    <View style={s.heroLabels}>
-                      <Text style={s.heroLabel}>{percent} % vu</Text>
-                      <Text style={s.heroLabel}>{100 - percent} % restant</Text>
-                    </View>
-                  </>
-                )}
+                <View style={s.play}>
+                  <Ionicons name="play" size={20} color={colors.ink} style={s.playIcon} />
+                </View>
               </View>
-
-              <View style={s.play}>
-                <Ionicons name="play" size={20} color={colors.ink} style={s.playIcon} />
-              </View>
-            </View>
-          </Pressable>
+            </Pressable>
+          </View>
 
           {/* ---------- Aujourd’hui ---------- */}
           <View style={s.sectionHead}>
@@ -336,10 +356,11 @@ const s = StyleSheet.create({
   },
 
   /* Carte noire */
+  heroWrap: { marginTop: 72, marginBottom: 28 },
   hero: {
+    zIndex: 1,
     minHeight: 200,
     padding: 20,
-    marginBottom: 28,
     overflow: 'hidden',
     borderRadius: 26,
     backgroundColor: colors.ink,
@@ -389,6 +410,53 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   playIcon: { marginLeft: 3 },
+
+  /* Mascotte */
+  mascotWrap: {
+    position: 'absolute',
+    zIndex: 0,
+    right: 10,
+    top: -90,
+    width: 170,
+    height: 115, // les ~25 derniers px passent derrière la carte
+  },
+  mascot: {
+    position: 'absolute',
+    left: -0,
+    bottom: -15,
+    width: 120,
+    height: 105,
+  },
+  bubble: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 22,          // plus arrondi, pour l'effet ovale
+    backgroundColor: '#fff',
+    borderWidth: 1.5,
+    borderColor: colors.ink,   // contour noir comme ton modèle
+  },
+  bubbleTail: {
+    position: 'absolute',
+    left: 14,                  // position horizontale de la queue
+    bottom: -7,                // la fait dépasser sous la bulle
+    width: 12,
+    height: 12,
+    backgroundColor: '#fff',
+    borderRightWidth: 1.5,
+    borderBottomWidth: 1.5,
+    borderColor: colors.ink,
+    transform: [{ rotate: '75deg' }],   // pointe vers le bas-gauche
+  },
+  bubbleText: {
+    fontSize: 11,
+    lineHeight: 14,
+    fontWeight: '700',
+    textAlign: 'center',
+    color: colors.ink,
+  },
 
   /* Sections */
   sectionHead: {
