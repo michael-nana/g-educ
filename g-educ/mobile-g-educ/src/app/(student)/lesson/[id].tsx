@@ -17,6 +17,7 @@ import { useAuth } from '../../../state/AuthProvider';
 import { offlineSync } from '../../../services/offline-sync';
 
 const MASCOT = require('../../../../assets/video.webp');
+const MASCOT_READING = require('../../../../assets/reading.webp');
 
 function Markdown({ content }: { content: string }) {
   const blocks = content.replace(/\r/g, '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
@@ -111,7 +112,17 @@ export default function LessonDetail() {
   const videoDownloadUrl = videoAsset?.downloadUrl ?? (data?.videoUrl && /\.mp4(?:$|[?#])/i.test(data.videoUrl) ? data.videoUrl : null);
   return <Screen back title={data?.title ?? 'Leçon'} subtitle={data?.chapter?.title ?? 'Lecture'}>
     {loading ? <LoadingState /> : error ? <ErrorState message={error} onRetry={reload} /> : <>
-      {data?.type === 'VIDEO' && <Image source={MASCOT} style={styles.mascot} resizeMode="contain" accessible={false} accessibilityIgnoresInvertColors pointerEvents="none" />}
+{data && (
+  <View style={styles.mascotRow} pointerEvents="none">
+    <Image
+      source={data.type === 'VIDEO' ? MASCOT : MASCOT_READING}
+      style={[styles.mascot, data.type === 'VIDEO' ? styles.mascotVideo : styles.mascotReading]}
+      resizeMode="contain"
+      accessible={false}
+      accessibilityIgnoresInvertColors
+    />
+  </View>
+)}
       <View style={styles.meta}><Text style={styles.badge}>{data?.type === 'PDF' ? 'DOCUMENT PDF' : data?.type === 'VIDEO' ? 'VIDÉO' : 'COURS'}</Text><Text style={styles.reading}>{data?.durationSeconds ? `${Math.max(1, Math.round(data.durationSeconds / 60))} min` : ''}</Text></View>
       {data?.type !== 'VIDEO' }
       {data?.type === 'VIDEO' && videoSource && <VideoPlayer url={videoSource} onProgress={(currentTime, duration) => void recordVideoProgress(currentTime, duration)} />}
@@ -148,4 +159,12 @@ export default function LessonDetail() {
     </>}
   </Screen>;
 }
-const styles = StyleSheet.create({ mascot: { position: 'absolute', right: -4, top: 25, width: 140, height: 140, zIndex: 10 }, meta: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 13 }, badge: { color: colors.ink, backgroundColor: colors.soft, overflow: 'hidden', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, fontSize: 9, fontWeight: '800', letterSpacing: .8 }, reading: { color: colors.textSecondary, fontSize: 11 }, content: { paddingVertical: 21, paddingHorizontal: 19 }, heading: { color: colors.ink, fontSize: 21, lineHeight: 28, fontWeight: '800', marginTop: 5, marginBottom: 12 }, subheading: { fontSize: 17, lineHeight: 23, marginTop: 5 }, prose: { color: colors.ink, fontSize: 15, lineHeight: 25, marginBottom: 14 }, list: { marginBottom: 14, gap: 7 }, listItem: { color: colors.ink, fontSize: 14, lineHeight: 22 }, document: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 }, pdfIcon: { height: 42, width: 42, borderRadius: 13, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' }, pdfText: { color: '#fff', fontSize: 10, fontWeight: '800' }, documentTitle: { color: colors.ink, fontSize: 13, fontWeight: '700' }, documentSubtitle: { color: colors.textSecondary, fontSize: 10, marginTop: 4 }, open: { color: colors.ink, fontSize: 18 }, progressPanel: { marginBottom: 12 }, progressLabel: { color: colors.textSecondary, fontSize: 9, fontWeight: '800', letterSpacing: 1 }, track: { height: 6, borderRadius: 4, backgroundColor: colors.soft, marginTop: 11, overflow: 'hidden' }, fill: { height: '100%', backgroundColor: colors.ink, borderRadius: 4 }, progressValue: { color: colors.ink, fontWeight: '700', fontSize: 11, marginTop: 7 }, pdfNote: { textAlign: 'center', color: colors.textSecondary, fontSize: 10, lineHeight: 16, marginTop: 11 } });
+const styles = StyleSheet.create({ mascotRow: { alignItems: 'flex-end', height: 110, marginBottom: 4 },
+mascot: { width: 110, height: 110 },
+
+// Réglages de la mascotte VIDÉO
+mascotVideo: { width: 230, height: 230, marginRight: 0, marginTop: -10, top:-50 },
+
+// Réglages de la mascotte LECTURE (PDF / texte)
+mascotReading: { width: 230, height: 230, marginRight: 0, marginTop: -10, top:-40 },
+meta: { flexDirection: 'row',  justifyContent: 'space-between', alignItems: 'center', marginBottom: 13 }, badge: { color: colors.ink, backgroundColor: colors.soft, overflow: 'hidden', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, fontSize: 9, fontWeight: '800', letterSpacing: .8 }, reading: { color: colors.textSecondary, fontSize: 11 }, content: { paddingVertical: 21, paddingHorizontal: 19 }, heading: { color: colors.ink, fontSize: 21, lineHeight: 28, fontWeight: '800', marginTop: 5, marginBottom: 12 }, subheading: { fontSize: 17, lineHeight: 23, marginTop: 5 }, prose: { color: colors.ink, fontSize: 15, lineHeight: 25, marginBottom: 14 }, list: { marginBottom: 14, gap: 7 }, listItem: { color: colors.ink, fontSize: 14, lineHeight: 22 }, document: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 }, pdfIcon: { height: 42, width: 42, borderRadius: 13, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' }, pdfText: { color: '#fff', fontSize: 10, fontWeight: '800' }, documentTitle: { color: colors.ink, fontSize: 13, fontWeight: '700' }, documentSubtitle: { color: colors.textSecondary, fontSize: 10, marginTop: 4 }, open: { color: colors.ink, fontSize: 18 }, progressPanel: { marginBottom: 12 }, progressLabel: { color: colors.textSecondary, fontSize: 9, fontWeight: '800', letterSpacing: 1 }, track: { height: 6, borderRadius: 4, backgroundColor: colors.soft, marginTop: 11, overflow: 'hidden' }, fill: { height: '100%', backgroundColor: colors.ink, borderRadius: 4 }, progressValue: { color: colors.ink, fontWeight: '700', fontSize: 11, marginTop: 7 }, pdfNote: { textAlign: 'center', color: colors.textSecondary, fontSize: 10, lineHeight: 16, marginTop: 11 } });

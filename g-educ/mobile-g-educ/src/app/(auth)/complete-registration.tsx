@@ -11,6 +11,7 @@ import {
   Text,
   TextInput,
   View,
+  Image
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,7 +22,7 @@ import { colors } from '../../theme/colors';
 import { SkeletonBlock } from '../../components/ui/Feedback';
 
 const TOTAL_STEPS = 3;
-
+const MASCOT = require('../../../assets/choix.webp');
 /* ---------- Regroupement des classes (Collège / Lycée) ---------- */
 type Group = 'college' | 'seconde' | 'premiere' | 'terminale' | 'autres';
 
@@ -225,9 +226,20 @@ export default function CompleteRegistration() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <Text style={s.title}>
-            Tu es en <Text style={s.italic}>quelle classe</Text> ?
-          </Text>
+          <View style={s.titleRow}>
+            <Text style={s.title}>
+              Tu es en <Text style={s.italic}>quelle classe</Text> ?
+            </Text>
+
+            <Image
+              source={MASCOT}
+              style={s.mascot}
+              resizeMode="contain"
+              pointerEvents="none"
+              accessibilityElementsHidden
+              importantForAccessibility="no"
+            />
+          </View>
 
           {/* Pseudo + mot de passe */}
           <View style={s.card}>
@@ -385,13 +397,21 @@ const s = StyleSheet.create({
   segmentOn: { backgroundColor: colors.ink },
 
   content: { paddingHorizontal: 20, paddingTop: 28, paddingBottom: 24 },
+  titleRow: { marginBottom: 22, zIndex: 1 }, // zIndex : la mascotte passe devant la carte grise
   title: {
     fontSize: 30,
     fontWeight: '700',
     letterSpacing: -1.2,
     lineHeight: 36,
     color: colors.ink,
-    marginBottom: 22,
+    paddingRight: 95, // laisse la place à la mascotte
+  },
+  mascot: {
+    position: 'absolute',
+    right: 0,
+    bottom: -27, // négatif = les pieds descendent sur le bord de la carte
+    width: 115,
+    height: 100,
   },
   italic: {
     fontFamily: 'Georgia',

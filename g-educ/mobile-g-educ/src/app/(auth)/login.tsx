@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import {
+  Image,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
@@ -17,6 +18,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAuth } from '../../state/AuthProvider';
 import { colors, radius } from '../../theme/colors';
+
+const MASCOT = require('../../../assets/login.webp');
 
 export default function LoginScreen() {
   const { signIn } = useAuth();
@@ -91,6 +94,15 @@ export default function LoginScreen() {
             <View pointerEvents="none" style={s.orbit}>
               <View style={s.orbitInner} />
             </View>
+
+            <Image
+  source={MASCOT}
+  style={s.mascot}
+  resizeMode="contain"
+  pointerEvents="none"
+  accessibilityElementsHidden
+  importantForAccessibility="no"
+/>
           </View>
 
           {/* ---------- Carte de connexion ---------- */}
@@ -217,7 +229,17 @@ const s = StyleSheet.create({
     paddingBottom: 28,
     gap: 32,
     justifyContent: 'space-between',
+    zIndex: 1,
   },
+
+  mascot: {
+  position: 'absolute',
+  right: -54,
+  bottom: -18, // négatif = le livre déborde sur la carte blanche
+  width: 285,
+  height: 285,
+  top: 240,
+},
   heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brand: { color: '#fff', fontSize: 17, fontWeight: '800', letterSpacing: -0.3 },
   badge: {

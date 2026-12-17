@@ -1,7 +1,12 @@
-node_modules
-# Keep environment variables out of version control
+# Local environment configuration
 .env
-DATABASE_URL="postgresql://postgres:1234@localhost:5432/g_educ?schema=public"
-/generated/prisma
-dist-seed
+.env.*
+!.env.example
+
+# Build outputs
+/dist/
+/dist-seed/
+/dist-load-test/
+
+# Local credentials
 firebase-service-account.json

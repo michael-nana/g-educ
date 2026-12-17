@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
-import type { BottomTabBarProps } from 'expo-router/js-tabs';
+import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,7 +16,7 @@ const icons: Record<string, IconName> = {
   profile: 'person-outline',
 };
 
-function FloatingTabBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarProps) {
+function FloatingTabBar({ state, descriptors, emitter, navigateToTab }: MaterialTopTabBarProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -70,16 +69,17 @@ function FloatingTabBar({ state, descriptors, emitter, navigateToTab }: BottomTa
 
 export default function StudentTabs() {
   return (
-    <Tabs
-      screenOptions={{ headerShown: false }}
+    <TopTabs
+      tabBarPosition="bottom"
+      screenOptions={{ swipeEnabled: true, animationEnabled: true }}
       tabBar={(props) => <FloatingTabBar {...props} />}
     >
-      <Tabs.Screen name="index" options={{ title: 'Accueil' }} />
-      <Tabs.Screen name="courses" options={{ title: 'Cours' }} />
-      <Tabs.Screen name="quiz" options={{ title: 'Challenge' }} />
-      <Tabs.Screen name="planning" options={{ title: 'Planning' }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profil' }} />
-    </Tabs>
+      <TopTabs.Screen name="index" options={{ title: 'Accueil' }} />
+      <TopTabs.Screen name="courses" options={{ title: 'Cours' }} />
+      <TopTabs.Screen name="quiz" options={{ title: 'Challenge' }} />
+      <TopTabs.Screen name="planning" options={{ title: 'Planning' }} />
+      <TopTabs.Screen name="profile" options={{ title: 'Profil' }} />
+    </TopTabs>
   );
 }
 

@@ -10,12 +10,14 @@ import {
   Text,
   TextInput,
   View,
+  Image
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { authService } from '../../services/auth.service';
 import { colors } from '../../theme/colors';
 
+const MASCOT = require('../../../assets/code.webp');
 const CODE_LENGTH = 6;
 const TOTAL_STEPS = 3;
 const RESEND_SECONDS = 60;
@@ -127,7 +129,7 @@ export default function VerifyOtp() {
             Entre le <Text style={s.italic}>code</Text>
           </Text>
 
-          <Text style={s.subtitle}>Code envoye a <Text style={s.email}>{email}</Text></Text>
+          <Text style={s.subtitle}>Code envoye à <Text style={s.email}>{email}</Text></Text>
 
           {/* 6 cases ; le vrai champ est invisible et couvre toute la rangée */}
           <View style={s.boxes}>
@@ -188,6 +190,23 @@ export default function VerifyOtp() {
             </Text>
           )}
           {!!notice && <Text style={s.notice}>{notice}</Text>}
+          {!!notice && <Text style={s.notice}>{notice}</Text>}
+
+<View style={s.mascotArea} pointerEvents="none">
+  <View style={s.mascotGroup}>
+    <View style={s.bubble}>
+      <Text style={s.bubbleText}>Regarde tes emails !</Text>
+      <View style={s.bubbleTail} />
+    </View>
+    <Image
+      source={MASCOT}
+      style={s.mascot}
+      resizeMode="contain"
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    />
+  </View>
+</View>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -264,4 +283,38 @@ const s = StyleSheet.create({
   busy: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 24 },
   error: { marginTop: 20, fontSize: 12, lineHeight: 17, color: colors.danger },
   notice: { marginTop: 20, fontSize: 12, lineHeight: 17, color: colors.textSecondary },
+    /* Mascotte */
+  mascotArea: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  mascotGroup: { width: 300, height: 300 },
+  mascot: {
+    position: 'absolute',
+    left: 10,
+    bottom: 0,
+    width: 340,
+    height: 340,
+  },
+  bubble: {
+    position: 'absolute',
+    right: 10,
+    top: -50,
+    paddingVertical: 9,
+    paddingHorizontal: 16,
+    borderRadius: 20,
+    backgroundColor: '#fff',
+    borderWidth: 1.5,
+    borderColor: '#E6E6E2',
+  },
+  bubbleText: { fontSize: 14, color: colors.ink },
+  bubbleTail: {
+    position: 'absolute',
+    left: 24,
+    bottom: -7,
+    width: 12,
+    height: 12,
+    backgroundColor: '#fff',
+    borderRightWidth: 1.5,
+    borderBottomWidth: 1.5,
+    borderColor: '#E6E6E2',
+    transform: [{ rotate: '75deg' }],
+  },
 });

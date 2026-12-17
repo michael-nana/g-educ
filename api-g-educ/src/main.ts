@@ -74,7 +74,7 @@ async function bootstrap() {
   SwaggerModule.setup('api/docs', app, document);
 
   // Démarrage du serveur
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3001);
 }
 
 bootstrap();
